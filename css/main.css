@@ -26,6 +26,7 @@ body {
 .section {
   padding-block: var(--section-gap);
   position: relative;
+  scroll-margin-top: var(--nav-height);
 }
 
 .section--alt {

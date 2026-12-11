@@ -7,15 +7,39 @@ Interactive personal portfolio built with semantic HTML5, modular CSS3, and vani
 
 ---
 
-## Profile & Visual Previews
+## Live App Videos
 
-### Ismayil Tahmazov
-<img src="./public/assets/aistudio/img-u7533197725813671091-1-make-this-2020-selfie-into-the-warm-night-cafe-sty_c21b0f3c.jpg" alt="Ismayil Tahmazov" width="320" />
+### Portfolio Walkthrough (Dark/Light Theme, Skills Filter, Projects Modal & Sections)
+![Portfolio Walkthrough Video](./assets/videos/portfolio-walkthrough.gif)
 
-### Project Showcase & CSS Lab Visuals
-| GTA-Like Game | C# Learning Platform | AI News Video Scripts | CSS Image Reveal Lab |
-| :---: | :---: | :---: | :---: |
-| ![GTA-Like Game](./src/assets/images/project_gta_game_1797012904709.jpg) | ![C# Learning Platform](./src/assets/images/project_csharp_platform_1797012905472.jpg) | ![AI News Video Scripts](./src/assets/images/project_ai_news_1797012906040.jpg) | ![CSS Image Reveal](./src/assets/images/lab_css_reveal_1797012905859.jpg) |
+- Full MP4 recording: [portfolio-walkthrough.mp4](./assets/videos/portfolio-walkthrough.mp4)
+
+### CSS Experimentation Lab Interactive Demo
+![CSS Lab Demo Video](./assets/videos/css-lab-demo.gif)
+
+- Full MP4 recording: [css-lab-demo.mp4](./assets/videos/css-lab-demo.mp4)
+
+---
+
+## Real App Screenshots
+
+### Hero Section (Dark & Light Themes)
+| Dark Theme | Light Theme |
+| :---: | :---: |
+| ![Hero Dark Theme](./assets/screenshots/hero-dark.png) | ![Hero Light Theme](./assets/screenshots/hero-light.png) |
+
+### About, Skills & Experience Timeline
+| About & Metrics | Skills Showcase | Experience Timeline |
+| :---: | :---: | :---: |
+| ![About Section](./assets/screenshots/about-section.png) | ![Skills Showcase](./assets/screenshots/skills-showcase.png) | ![Experience Timeline](./assets/screenshots/experience-timeline.png) |
+
+### Projects, CSS Experimentation Lab & Contact
+| Projects & Refactored Studies | CSS Experimentation Lab | Contact Section |
+| :---: | :---: | :---: |
+| ![Projects Section](./assets/screenshots/projects-section.png) | ![CSS Lab](./assets/screenshots/css-lab.png) | ![Contact Section](./assets/screenshots/contact-section.png) |
+
+### Responsive Mobile View (`390×844`)
+<img src="./assets/screenshots/mobile-hero.png" alt="Mobile Hero Screenshot" width="320" />
 
 > **Original Demos Preserved:**  
 > - **Live Info** (`/Info/`) — Circular `clip-path` hover reveal card  
@@ -52,7 +76,9 @@ Interactive personal portfolio built with semantic HTML5, modular CSS3, and vani
 │   └── interactions.js          # Theme toggle, filters, CSS Lab, modal & contact
 ├── assets/
 │   ├── cv/Ismayil_Tahmazov_CV.pdf
-│   └── icons/favicon.svg
+│   ├── icons/favicon.svg
+│   ├── screenshots/             # Real captured desktop & mobile app screenshots
+│   └── videos/                  # Real captured MP4 & GIF walkthrough recordings
 ├── public/assets/aistudio/      # Personal portrait photo used in the portfolio
 ├── src/assets/images/           # Project & CSS Lab visual assets
 ├── Info/                        # Preserved original Live Info demo
