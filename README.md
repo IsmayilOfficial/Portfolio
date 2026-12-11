@@ -7,10 +7,10 @@ Interactive personal portfolio built with semantic HTML5, modular CSS3, and vani
 
 ---
 
-## Screenshots & Visual Previews
+## Profile & Visual Previews
 
-### Portfolio Hero View
-![Portfolio Hero Preview](./assets/images/portfolio-hero-preview.jpg)
+### Ismayil Tahmazov
+<img src="./public/assets/aistudio/img-u7533197725813671091-1-make-this-2020-selfie-into-the-warm-night-cafe-sty_c21b0f3c.jpg" alt="Ismayil Tahmazov" width="320" />
 
 ### Project Showcase & CSS Lab Visuals
 | GTA-Like Game | C# Learning Platform | AI News Video Scripts | CSS Image Reveal Lab |
@@ -25,7 +25,7 @@ Interactive personal portfolio built with semantic HTML5, modular CSS3, and vani
 
 ## Key Features
 
-- **Hero Experience**: Animated gradient typography, particle canvas backdrop, pointer-tracking orb, floating skill badges, downloadable CV PDF, and replaceable profile photo (with in-browser preview).
+- **Hero Experience**: Animated gradient typography, particle canvas backdrop, pointer-tracking orb, floating skill badges, downloadable CV PDF, and personal portrait (with quick local photo swap).
 - **About & Experience Timeline**: Verified background covering 4 years of IT support at Efir-az MMC (2021–2025) and 3 years of freelance QA (2023–Present), plus animated summary metric cards and a refactored `Info` clip-path reveal card.
 - **Interactive Skills Showcase**: Filterable across *QA & Testing*, *Automation*, *Tools & Development*, and *IT Support* with 3D pointer tilt, radial spotlight hover, and an interactive skill inspector.
 - **Project Portfolio**: *GTA-Like Game*, *C# Learning Platform*, and *AI News Video Scripts* with expandable inline details and accessible modal previews, plus refactored original studies.
@@ -52,9 +52,9 @@ Interactive personal portfolio built with semantic HTML5, modular CSS3, and vani
 │   └── interactions.js          # Theme toggle, filters, CSS Lab, modal & contact
 ├── assets/
 │   ├── cv/Ismayil_Tahmazov_CV.pdf
-│   ├── icons/favicon.svg
-│   └── images/portfolio-hero-preview.jpg
-├── src/assets/images/           # Generated portrait, project & lab visual assets
+│   └── icons/favicon.svg
+├── public/assets/aistudio/      # Personal portrait photo used in the portfolio
+├── src/assets/images/           # Project & CSS Lab visual assets
 ├── Info/                        # Preserved original Live Info demo
 └── CSS_Card_Animation/          # Preserved original CSS Card Animation demo
 ```
