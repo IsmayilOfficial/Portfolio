@@ -1,0 +1,87 @@
+/* Design System Tokens & Dual-Theme Variables */
+:root {
+  color-scheme: dark;
+
+  /* Core Dark Palette */
+  --bg-primary: #080B14;
+  --bg-secondary: #101627;
+  --bg-surface: rgba(16, 22, 39, 0.72);
+  --bg-surface-solid: #12192D;
+  --bg-elevated: #172038;
+  --bg-glass: rgba(16, 22, 39, 0.62);
+  --bg-nav: rgba(8, 11, 20, 0.8);
+
+  /* Accents */
+  --accent-primary: #8B5CF6;
+  --accent-secondary: #3B82F6;
+  --accent-highlight: #22D3EE;
+  --accent-primary-soft: rgba(139, 92, 246, 0.14);
+  --accent-secondary-soft: rgba(59, 130, 246, 0.14);
+  --accent-highlight-soft: rgba(34, 211, 238, 0.14);
+
+  /* Text */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-on-accent: #FFFFFF;
+
+  /* Borders & Shadows */
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-accent: rgba(139, 92, 246, 0.42);
+  --shadow-card: 0 18px 42px -18px rgba(2, 6, 23, 0.75);
+  --shadow-glow: 0 0 32px -8px rgba(139, 92, 246, 0.35);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --section-gap: clamp(4.5rem, 9vw, 7.5rem);
+  --nav-height: 70px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #F6F8FC;
+  --bg-secondary: #FFFFFF;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-surface-solid: #FFFFFF;
+  --bg-elevated: #EDF2FA;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-nav: rgba(246, 248, 252, 0.86);
+
+  --accent-primary: #7C3AED;
+  --accent-secondary: #2563EB;
+  --accent-highlight: #0891B2;
+  --accent-primary-soft: rgba(124, 58, 237, 0.1);
+  --accent-secondary-soft: rgba(37, 99, 235, 0.1);
+  --accent-highlight-soft: rgba(8, 145, 178, 0.1);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-on-accent: #FFFFFF;
+
+  --border-hairline: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --border-accent: rgba(124, 58, 237, 0.35);
+  --shadow-card: 0 18px 40px -20px rgba(15, 23, 42, 0.16);
+  --shadow-glow: 0 0 28px -8px rgba(124, 58, 237, 0.22);
+}

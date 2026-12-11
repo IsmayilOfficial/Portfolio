@@ -3,18 +3,1239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <meta name="description" content="Portfolio showcasing Live Info and CSS Card with animation.">
-  <meta property="og:title" content="Portfolio">
-  <meta property="og:description" content="Portfolio showcasing Live Info and CSS Card with animation.">
+  <title>Ismayil Tahmazov – QA Engineer &amp; IT Specialist Portfolio</title>
+  <meta name="description" content="Portfolio of Ismayil Tahmazov, QA Engineer (Manual + Automation) and IT Specialist in Baku, Azerbaijan. Explore QA work, projects, and the interactive CSS Lab.">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ismayil Tahmazov – QA Engineer &amp; IT Specialist Portfolio">
+  <meta property="og:description" content="Portfolio of Ismayil Tahmazov, QA Engineer (Manual + Automation) and IT Specialist in Baku, Azerbaijan. Explore QA work, projects, and the interactive CSS Lab.">
+  <meta property="og:site_name" content="Ismayil Tahmazov">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ismayil Tahmazov – QA Engineer &amp; IT Specialist Portfolio">
+  <meta name="twitter:description" content="Portfolio of Ismayil Tahmazov, QA Engineer (Manual + Automation) and IT Specialist in Baku, Azerbaijan.">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+
+  <!-- Google Fonts: Bricolage Grotesque (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code/Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <!-- Early Theme Initialization (prevents flash of wrong theme) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('it-portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+        document.documentElement.classList.add('js-ready');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ismayil Tahmazov",
+    "jobTitle": "QA Engineer (Manual + Automation) | IT Specialist",
+    "description": "QA Engineer and IT Specialist with 4 years in IT support and 3 years in freelance QA.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Baku",
+      "addressCountry": "Azerbaijan"
+    },
+    "email": "mailto:tahmazov.ismayil@gmail.com",
+    "sameAs": [
+      "https://linkedin.com/in/ismayil-tahmazov-3bab17141",
+      "https://github.com/IsmayilOfficial"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Portfolio</h1>
-    <ul>
-      <li><a href="./Info/">Live Info</a></li>
-      <li><a href="./CSS_Card_Animation/">CSS Card with animation</a></li>
-    </ul>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#home" class="brand-wordmark">Ismayil Tahmazov</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#home" class="site-nav__link is-active" data-nav-link>Home</a>
+        <a href="#about" class="site-nav__link" data-nav-link>About</a>
+        <a href="#skills" class="site-nav__link" data-nav-link>Skills</a>
+        <a href="#experience" class="site-nav__link" data-nav-link>Experience</a>
+        <a href="#projects" class="site-nav__link" data-nav-link>Projects</a>
+        <a href="#css-lab" class="site-nav__link" data-nav-link>CSS Lab</a>
+        <a href="#education" class="site-nav__link" data-nav-link>Education</a>
+        <a href="#contact" class="site-nav__link" data-nav-link>Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+          title="Toggle Dark / Light Theme"
+        >
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#home" class="mobile-nav__link" data-nav-link>Home</a>
+    <a href="#about" class="mobile-nav__link" data-nav-link>About</a>
+    <a href="#skills" class="mobile-nav__link" data-nav-link>Skills</a>
+    <a href="#experience" class="mobile-nav__link" data-nav-link>Experience</a>
+    <a href="#projects" class="mobile-nav__link" data-nav-link>Projects</a>
+    <a href="#css-lab" class="mobile-nav__link" data-nav-link>CSS Lab</a>
+    <a href="#education" class="mobile-nav__link" data-nav-link>Education</a>
+    <a href="#contact" class="mobile-nav__link" data-nav-link>Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         HERO SECTION
+         =================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-name">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-orb" id="hero-orb" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-line hero-stagger hero-stagger-1">
+            <span>Baku, Azerbaijan</span>
+            <span aria-hidden="true">·</span>
+            <span>Manual + Automation QA</span>
+          </div>
+
+          <h1 class="hero-title hero-stagger hero-stagger-2" id="hero-name">
+            <span class="hero-title__gradient">Ismayil Tahmazov</span>
+          </h1>
+
+          <p class="hero-role hero-stagger hero-stagger-3">
+            QA Engineer | IT Specialist
+          </p>
+
+          <p class="hero-tagline hero-stagger hero-stagger-4">
+            "I break software to make it better."
+          </p>
+
+          <p class="hero-intro hero-stagger hero-stagger-4">
+            4 years in IT support. 3 years in freelance QA.
+          </p>
+
+          <div class="hero-directions hero-stagger hero-stagger-5" aria-label="Professional focus areas">
+            <span>Manual QA</span>
+            <span aria-hidden="true">·</span>
+            <span>Automation QA</span>
+            <span aria-hidden="true">·</span>
+            <span>IT Support</span>
+            <span aria-hidden="true">·</span>
+            <span>Software Testing</span>
+            <span aria-hidden="true">·</span>
+            <span>Frontend Technologies</span>
+          </div>
+
+          <div class="hero-actions hero-stagger hero-stagger-5">
+            <a href="#projects" class="btn btn--primary">View My Work</a>
+            <a href="./assets/cv/Ismayil_Tahmazov_CV.pdf" download="Ismayil_Tahmazov_CV.pdf" class="btn btn--secondary">Download CV</a>
+            <a href="#contact" class="btn btn--ghost">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-stagger hero-stagger-3">
+          <div class="floating-badge floating-badge--tl" aria-hidden="true">Playwright · Pytest</div>
+          <div class="floating-badge floating-badge--tr" aria-hidden="true">API &amp; Manual QA</div>
+          <div class="floating-badge floating-badge--br" aria-hidden="true">Active Directory · LAN/WAN</div>
+
+          <div class="profile-frame">
+            <div class="profile-frame__inner" id="profile-frame-inner">
+              <!-- To permanently replace this portrait, swap the src path below with your photo file in /assets/images/ -->
+              <img
+                id="profile-photo"
+                class="profile-frame__img"
+                src="./src/assets/images/ismayil_profile_portrait_1797012904208.jpg"
+                alt="Portrait placeholder for Ismayil Tahmazov, QA Engineer and IT Specialist"
+                width="400"
+                height="400"
+                referrerpolicy="no-referrer"
+              >
+              <div class="profile-frame__fallback">
+                <div>
+                  <strong>IT</strong>
+                  <p>Ismayil Tahmazov — QA Engineer &amp; IT Specialist</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-replace-control">
+            <span>Profile photo placeholder</span>
+            <input type="file" id="profile-upload" accept="image/*" hidden>
+            <button type="button" class="profile-replace-btn" id="profile-upload-btn">
+              Preview custom photo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT SECTION
+         =================================================================== -->
+    <section class="section section--alt" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">About Me</span>
+          <h2 class="section-title" id="about-heading">Bridging IT Infrastructure Reliability and Software Quality</h2>
+          <p class="section-lead">Grounded in real-world systems support and systematic testing across web applications, APIs, and enterprise networks.</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-prose reveal">
+            <p>
+              I am a QA Engineer and IT Specialist with 4 years of experience supporting 50–100 users and resolving 30+ daily requests at Efir-az MMC (2021–2025).
+            </p>
+            <p>
+              I also have 3 years of freelance QA experience since 2023.
+            </p>
+            <p>
+              I graduated in Software Engineering and am currently developing my skills in Automation QA.
+            </p>
+
+            <div class="about-infra">
+              <h3 class="about-infra__title">Technical Infrastructure Experience</h3>
+              <ul class="infra-list">
+                <li>LAN/WAN</li>
+                <li>Wi-Fi</li>
+                <li>DHCP</li>
+                <li>DNS</li>
+                <li>VPN</li>
+                <li>Windows Server</li>
+                <li>Active Directory</li>
+                <li>1C 8.3</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about-side reveal">
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <div class="metric-card__value tabular-nums">4+</div>
+                <div class="metric-card__label">Years IT Experience</div>
+                <div class="metric-card__sub">Efir-az MMC (2021–2025)</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-card__value tabular-nums">3+</div>
+                <div class="metric-card__label">Years Freelance QA</div>
+                <div class="metric-card__sub">Since 2023</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-card__value tabular-nums">50–100</div>
+                <div class="metric-card__label">Users Supported</div>
+                <div class="metric-card__sub">Efir-az MMC environment</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-card__value tabular-nums">30+</div>
+                <div class="metric-card__label">Daily Requests Resolved</div>
+                <div class="metric-card__sub">Support &amp; troubleshooting</div>
+              </article>
+            </div>
+
+            <!-- Preserved & Evolved Component from Original /Info/index.html -->
+            <div
+              class="info-reveal-card"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-label="Interactive intro reveal card from original portfolio Info module"
+              data-toggle-active
+            >
+              <span class="info-reveal-card__badge" aria-hidden="true">i</span>
+              <h4>Hey, I am Ismayil</h4>
+              <p>
+                Hover, focus, or click to reveal: evolved from my original Info clip-path card. QA Engineer (Manual + Automation) and IT Specialist based in Baku, Azerbaijan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SKILLS SHOWCASE
+         =================================================================== -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Skills Showcase</span>
+          <h2 class="section-title" id="skills-heading">Core Testing, Automation, Development &amp; IT Capabilities</h2>
+          <p class="section-lead">Filter by discipline or hover any card for interactive 3D tilt and spotlight lighting. Select a skill badge to inspect its context.</p>
+        </header>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Skill category filter">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="qa">QA &amp; Testing</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">Automation</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Development</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="it">IT Support</button>
+        </div>
+
+        <div class="skills-grid reveal" id="skills-grid">
+          <article class="skill-card" data-skill-category="qa" data-tilt-card>
+            <div class="skill-card__header">
+              <h3 class="skill-card__title">QA &amp; Testing</h3>
+              <span class="skill-card__count tabular-nums">8 skills</span>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-item" data-skill-note="Manual exploratory and structured testing of web applications.">Manual Testing</button>
+              <button type="button" class="skill-item" data-skill-note="Writing clear test cases covering positive, negative, and edge scenarios.">Test Cases</button>
+              <button type="button" class="skill-item" data-skill-note="Structured bug reports with reproduction steps, expected and actual results.">Bug Reporting</button>
+              <button type="button" class="skill-item" data-skill-note="Tracking defects, severity, and workflows in Jira.">Jira</button>
+              <button type="button" class="skill-item" data-skill-note="Verifying existing functionality remains intact after code changes.">Regression Testing</button>
+              <button type="button" class="skill-item" data-skill-note="Validating core business flows against functional requirements.">Functional Testing</button>
+              <button type="button" class="skill-item" data-skill-note="Checking layout alignment, responsiveness, and visual behavior.">UI Testing</button>
+              <button type="button" class="skill-item" data-skill-note="Validating endpoints, payloads, and status codes with Postman.">API Testing</button>
+            </div>
+          </article>
+
+          <article class="skill-card" data-skill-category="automation" data-tilt-card>
+            <div class="skill-card__header">
+              <h3 class="skill-card__title">Automation</h3>
+              <span class="skill-card__count tabular-nums">6 skills</span>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-item" data-skill-note="Primary language used for browser test automation scripts.">Python</button>
+              <button type="button" class="skill-item" data-skill-note="End-to-end automated web application testing with Playwright.">Playwright</button>
+              <button type="button" class="skill-item" data-skill-note="Structuring fixtures, assertions, and test suites in Pytest.">Pytest</button>
+              <button type="button" class="skill-item" data-skill-note="Browser automation fundamentals and WebDriver workflows.">Selenium</button>
+              <button type="button" class="skill-item" data-skill-note="Behavior-driven test specifications and step definitions.">Cucumber</button>
+              <button type="button" class="skill-item" data-skill-note="Object-oriented programming and test automation practice.">Java</button>
+            </div>
+          </article>
+
+          <article class="skill-card" data-skill-category="tools" data-tilt-card>
+            <div class="skill-card__header">
+              <h3 class="skill-card__title">Tools &amp; Development</h3>
+              <span class="skill-card__count tabular-nums">9 skills</span>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-item" data-skill-note="Issue tracking and bug documentation with clear reproduction steps.">Jira</button>
+              <button type="button" class="skill-item" data-skill-note="REST API testing, request collections, and response validation.">Postman</button>
+              <button type="button" class="skill-item" data-skill-note="Database queries and SQL validation during QA verification.">SQL</button>
+              <button type="button" class="skill-item" data-skill-note="Version control branching, commits, and history review.">Git</button>
+              <button type="button" class="skill-item" data-skill-note="Hosting repositories and collaborating on codebases.">GitHub</button>
+              <button type="button" class="skill-item" data-skill-note="Semantic HTML5 structure and accessibility foundations.">HTML</button>
+              <button type="button" class="skill-item" data-skill-note="Modern CSS3 Grid, Flexbox, custom properties, and animations.">CSS</button>
+              <button type="button" class="skill-item" data-skill-note="Interactive DOM scripting and client-side logic.">JavaScript</button>
+              <button type="button" class="skill-item" data-skill-note="Component-based UI engineering fundamentals.">React</button>
+            </div>
+          </article>
+
+          <article class="skill-card" data-skill-category="it" data-tilt-card>
+            <div class="skill-card__header">
+              <h3 class="skill-card__title">IT Support</h3>
+              <span class="skill-card__count tabular-nums">8 skills</span>
+            </div>
+            <div class="skill-list">
+              <button type="button" class="skill-item" data-skill-note="Local and wide-area network configuration and troubleshooting.">LAN/WAN</button>
+              <button type="button" class="skill-item" data-skill-note="Wireless access setup, diagnostics, and connectivity support.">Wi-Fi</button>
+              <button type="button" class="skill-item" data-skill-note="IP address allocation and lease troubleshooting.">DHCP</button>
+              <button type="button" class="skill-item" data-skill-note="Name resolution diagnostics and DNS configuration.">DNS</button>
+              <button type="button" class="skill-item" data-skill-note="Secure remote VPN access configuration and user support.">VPN</button>
+              <button type="button" class="skill-item" data-skill-note="Server administration and operational maintenance.">Windows Server</button>
+              <button type="button" class="skill-item" data-skill-note="User account provisioning, permissions, and directory management.">Active Directory</button>
+              <button type="button" class="skill-item" data-skill-note="1C 8.3 enterprise software support and issue resolution.">1C 8.3</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="skill-inspector" id="skill-inspector" aria-live="polite">
+          Click any skill badge above to view how it applies to my QA and IT work.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROFESSIONAL EXPERIENCE
+         =================================================================== -->
+    <section class="section section--alt" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Experience</span>
+          <h2 class="section-title" id="experience-heading">Professional Timeline</h2>
+          <p class="section-lead">Four years supporting daily operations and enterprise infrastructure alongside three years of hands-on QA testing.</p>
+        </header>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-item__node" aria-hidden="true"></span>
+            <div class="timeline-item__top">
+              <h3 class="timeline-item__role">IT Specialist / QA Engineer</h3>
+              <span class="timeline-item__period tabular-nums">2021–2025</span>
+            </div>
+            <div class="timeline-item__org">Efir-az MMC — Baku</div>
+            <ul class="timeline-item__list">
+              <li>Supported 50–100 users.</li>
+              <li>Resolved 30+ daily requests.</li>
+              <li>LAN/WAN and Wi-Fi configuration and troubleshooting.</li>
+              <li>DHCP, DNS and VPN support.</li>
+              <li>Windows Server and Active Directory.</li>
+              <li>1C support.</li>
+              <li>Bug reporting in Jira with reproduction steps, expected and actual results.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-item__node" aria-hidden="true"></span>
+            <div class="timeline-item__top">
+              <h3 class="timeline-item__role">Freelance QA Engineer</h3>
+              <span class="timeline-item__period tabular-nums">2023–Present</span>
+            </div>
+            <div class="timeline-item__org">Independent / Freelance</div>
+            <ul class="timeline-item__list">
+              <li>Manual and automation testing of web applications.</li>
+              <li>Test case creation.</li>
+              <li>Bug reporting.</li>
+              <li>Regression and smoke testing.</li>
+              <li>API testing using Postman.</li>
+              <li>SQL validation.</li>
+              <li>Automation using Playwright, Python and Pytest.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECT PORTFOLIO
+         =================================================================== -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Projects</span>
+          <h2 class="section-title" id="projects-heading">Selected Projects &amp; Refactored Original Studies</h2>
+          <p class="section-lead">Explore ongoing technical builds alongside refactored versions of my original uploaded CSS experiments.</p>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal">
+            <div class="project-card__media">
+              <img
+                class="project-card__img"
+                src="./src/assets/images/project_gta_game_1797012904709.jpg"
+                alt="Visual preview representing the GTA-Like Game driving and walking mechanics project"
+                loading="lazy"
+                width="800"
+                height="600"
+                referrerpolicy="no-referrer"
+              >
+              <div class="project-card__media-fallback">GTA-Like Game</div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">Game Development · Prototype</div>
+              <h3 class="project-card__title">GTA-Like Game</h3>
+              <p class="project-card__desc">
+                A game development project featuring driving and walking mechanics.
+              </p>
+              <div class="project-card__extra" id="proj-extra-1" hidden>
+                Focused on core player state transitions between on-foot walking navigation and vehicle driving controls within an urban environment.
+              </div>
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="gta"
+                >
+                  View Project
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  aria-expanded="false"
+                  aria-controls="proj-extra-1"
+                  data-expand-btn="proj-extra-1"
+                >
+                  Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal">
+            <div class="project-card__media">
+              <img
+                class="project-card__img"
+                src="./src/assets/images/project_csharp_platform_1797012905472.jpg"
+                alt="Visual preview representing the C# Learning Platform with code editor and command-line practice"
+                loading="lazy"
+                width="800"
+                height="600"
+                referrerpolicy="no-referrer"
+              >
+              <div class="project-card__media-fallback">C# Learning Platform</div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">Web Learning · C#</div>
+              <h3 class="project-card__title">C# Learning Platform</h3>
+              <p class="project-card__desc">
+                A web-based learning program with interactive lessons and command-line practice.
+              </p>
+              <div class="project-card__extra" id="proj-extra-2" hidden>
+                Combines structured C# programming lessons with guided command-line practice workflows for hands-on comprehension.
+              </div>
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="csharp"
+                >
+                  View Project
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  aria-expanded="false"
+                  aria-controls="proj-extra-2"
+                  data-expand-btn="proj-extra-2"
+                >
+                  Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal">
+            <div class="project-card__media">
+              <img
+                class="project-card__img"
+                src="./src/assets/images/project_ai_news_1797012906040.jpg"
+                alt="Visual preview representing the AI News Video Scripts daily editorial workflow"
+                loading="lazy"
+                width="800"
+                height="600"
+                referrerpolicy="no-referrer"
+              >
+              <div class="project-card__media-fallback">AI News Video Scripts</div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">Content Workflow · AI News</div>
+              <h3 class="project-card__title">AI News Video Scripts</h3>
+              <p class="project-card__desc">
+                Daily AI news research, selection of the top five stories and preparation of 60-second video scripts.
+              </p>
+              <div class="project-card__extra" id="proj-extra-3" hidden>
+                Structured daily curation pipeline filtering AI developments down to five high-signal stories formatted for concise 60-second delivery.
+              </div>
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-project="ainews"
+                >
+                  View Project
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--sm"
+                  aria-expanded="false"
+                  aria-controls="proj-extra-3"
+                  data-expand-btn="proj-extra-3"
+                >
+                  Details
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Preserved Original Repository Studies -->
+        <div class="legacy-showcase reveal">
+          <div class="legacy-card-wrap">
+            <div>
+              <span class="project-card__meta">Original Source Preserved · Refactored CSS</span>
+              <h3 class="project-card__title">Animated CSS Card</h3>
+              <p class="project-card__desc">
+                Refactored from my uploaded <code>CSS_Card_Animation</code> module—preserving the slide-up gradient panel and expanding accent underline while fixing focus-within accessibility.
+              </p>
+            </div>
+            <div
+              class="anim-showcase-card"
+              style="background-image: url('./CSS_Card_Animation/img/card1.jpeg');"
+              tabindex="0"
+              data-toggle-active
+            >
+              <div class="anim-showcase-card__content">
+                <h4 class="anim-showcase-card__title">CSS Card Animation</h4>
+                <p style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 0.85rem;">
+                  Hover or focus this card to inspect the preserved slide-up content reveal and accent underline transition.
+                </p>
+                <a href="./CSS_Card_Animation/" class="btn btn--primary btn--sm">Open Original Demo</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="legacy-card-wrap">
+            <div>
+              <span class="project-card__meta">Original Source Preserved · Clip-Path Reveal</span>
+              <h3 class="project-card__title">Live Info Reveal Card</h3>
+              <p class="project-card__desc">
+                Evolved from my uploaded <code>Info</code> module—preserving the circular <code>clip-path</code> corner expansion with full keyboard focus and click support.
+              </p>
+            </div>
+            <div
+              class="info-reveal-card"
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              data-toggle-active
+            >
+              <span class="info-reveal-card__badge" aria-hidden="true">i</span>
+              <h4>Hey</h4>
+              <p>
+                Ismayil Tahmazov — QA Engineer &amp; IT Specialist. Hover, focus, or click to trigger the circular clip-path transition, or view the original standalone file.
+              </p>
+            </div>
+            <div>
+              <a href="./Info/" class="btn btn--secondary btn--sm">Open Original Info Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CSS EXPERIMENTATION LAB (20 INTERACTIVE DEMOS)
+         =================================================================== -->
+    <section class="section section--alt" id="css-lab" aria-labelledby="lab-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">CSS Experimentation Lab</span>
+          <h2 class="section-title" id="lab-heading">20 Modern CSS &amp; Interaction Studies</h2>
+          <p class="section-lead">An interactive frontend engineering laboratory demonstrating pure CSS animation, layout, lighting, and compositor-friendly transitions.</p>
+        </header>
+
+        <div class="lab-toolbar reveal">
+          <div class="filter-bar" role="tablist" aria-label="Filter CSS experiments">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-lab-filter="all">All (20)</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-lab-filter="lighting">Lighting &amp; Glass</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-lab-filter="motion">3D &amp; Motion</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-lab-filter="layout">Layout &amp; Type</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-lab-filter="interactive">Interactive UI</button>
+          </div>
+
+          <button type="button" class="btn btn--secondary btn--sm" id="lab-replay-all">
+            Replay Animations
+          </button>
+        </div>
+
+        <div class="lab-grid" id="lab-grid">
+          <!-- 01 -->
+          <article class="lab-card" data-lab-category="lighting">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Animated Gradient Backgrounds</h3>
+              <span class="lab-card__num tabular-nums">01 / 20</span>
+            </div>
+            <div class="lab-card__stage lab-gradient-flow" id="lab-demo-1">
+              <span style="color:#fff; font-weight:600; font-size:0.9rem;">300% Background Position Flow</span>
+            </div>
+            <p class="lab-card__desc">Multi-stop linear gradient animated smoothly across a 300% canvas with keyframes.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-gradient-flow</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-replay-target="lab-demo-1">Replay</button>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="lab-card" data-lab-category="lighting">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Glassmorphism Cards</h3>
+              <span class="lab-card__num tabular-nums">02 / 20</span>
+            </div>
+            <div class="lab-card__stage lab-glass-stage">
+              <div class="lab-glass-panel" style="padding:0.9rem 1.2rem; border-radius:12px;">
+                <strong style="display:block; font-size:0.92rem;">Frosted Surface</strong>
+                <span style="font-size:0.8rem; opacity:0.85;">backdrop-filter: blur(14px)</span>
+              </div>
+            </div>
+            <p class="lab-card__desc">Translucent glass layer with backdrop blur and crisp specular border over ambient light.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-glass-panel</code>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="lab-card" data-lab-category="lighting">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Neon Glowing Buttons</h3>
+              <span class="lab-card__num tabular-nums">03 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <button type="button" class="lab-neon-btn" data-toggle-active>Hover or Toggle Glow</button>
+            </div>
+            <p class="lab-card__desc">Layered outer and inset box-shadows creating reactive luminous borders on hover or active state.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-neon-btn</code>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">3D Perspective Cards</h3>
+              <span class="lab-card__num tabular-nums">04 / 20</span>
+            </div>
+            <div class="lab-card__stage lab-perspective-stage">
+              <div class="lab-perspective-card" id="lab-demo-4" style="padding:0.9rem 1.4rem; border-radius:12px;">
+                <div class="lab-perspective-card__pop">
+                  <strong style="font-size:0.92rem;">translateZ(26px)</strong>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Uses <code>perspective: 900px</code> and <code>transform-style: preserve-3d</code> for genuine depth.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-perspective-card</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-toggle-target="lab-demo-4">Activate</button>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">CSS Hover Transformations</h3>
+              <span class="lab-card__num tabular-nums">05 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-hover-transform" id="lab-demo-5" style="padding:0.85rem 1.25rem; border-radius:10px; background:var(--bg-elevated); border:1px solid var(--border-strong);">
+                <span style="font-size:0.88rem; font-weight:600;">Translate + Scale + Rotate</span>
+              </div>
+            </div>
+            <p class="lab-card__desc">Composite transform combining elevation, subtle scale, and micro-rotation on hover.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-hover-transform</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-toggle-target="lab-demo-5">Activate</button>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="lab-card" data-lab-category="lighting">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Animated Borders</h3>
+              <span class="lab-card__num tabular-nums">06 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-animated-border" id="lab-demo-6" style="width:100%; max-width:260px;">
+                <div class="lab-animated-border__inner">
+                  <span style="font-size:0.88rem; font-weight:600;">@property Conic Sweep</span>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Typed CSS custom property <code>--lab-angle</code> animates a continuous conic gradient border.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-animated-border</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-replay-target="lab-demo-6">Replay</button>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Morphing Shapes</h3>
+              <span class="lab-card__num tabular-nums">07 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-morph-shape" id="lab-demo-7" aria-hidden="true"></div>
+            </div>
+            <p class="lab-card__desc">Eight-value elliptical <code>border-radius</code> keyframes morphing geometry fluidly without SVG.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-morph-shape</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-replay-target="lab-demo-7">Replay</button>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">CSS-Only Loaders</h3>
+              <span class="lab-card__num tabular-nums">08 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-css-loader" aria-label="CSS-only animated ring and equalizer loaders">
+                <div class="lab-css-loader__ring"></div>
+                <div class="lab-css-loader__bars">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Pure CSS dual-accent spinner and staggered vertical bar loader with zero JavaScript.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-css-loader</code>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Floating Elements</h3>
+              <span class="lab-card__num tabular-nums">09 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-float-layer">
+                <div class="lab-float-item">Pytest</div>
+                <div class="lab-float-item lab-float-item--alt">Playwright</div>
+                <div class="lab-float-item">Postman</div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Out-of-phase vertical translation keyframes create calm, GPU-composited levitation.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-float-layer</code>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="lab-card" data-lab-category="layout">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Animated Text Effects</h3>
+              <span class="lab-card__num tabular-nums">10 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-text-reveal" id="lab-demo-10">Quality Verified</div>
+            </div>
+            <p class="lab-card__desc">Horizontal <code>clip-path: inset(...)</code> wipe paired with subtle upward settle.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-text-reveal</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-replay-target="lab-demo-10">Replay</button>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="lab-card" data-lab-category="interactive">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Image Reveal Effects</h3>
+              <span class="lab-card__num tabular-nums">11 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.5rem;">
+              <div class="lab-image-reveal" id="lab-demo-11">
+                <img
+                  src="./src/assets/images/lab_css_reveal_1797012905859.jpg"
+                  alt="Prismatic brushed aluminum and glass refraction study"
+                  loading="lazy"
+                  width="600"
+                  height="450"
+                  referrerpolicy="no-referrer"
+                >
+                <div class="lab-image-reveal__hint">Hover or Activate to Unmask</div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Reveals masked photography using animated <code>clip-path</code> and scale settling.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-image-reveal</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-toggle-target="lab-demo-11">Activate</button>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="lab-card" data-lab-category="interactive">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Custom Cursor</h3>
+              <span class="lab-card__num tabular-nums">12 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.65rem;">
+              <div class="lab-cursor-zone" id="lab-cursor-zone">
+                <span style="font-size:0.84rem; color:var(--text-muted);">Move pointer inside sandbox</span>
+                <div class="lab-cursor-zone__reticle" id="lab-cursor-reticle" style="left:50%; top:50%;"></div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Pointer-tracked reticle inside this zone plus optional global desktop custom cursor.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-cursor-zone</code>
+              <button type="button" class="btn btn--ghost btn--sm" id="toggle-global-cursor">Toggle Global</button>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Scroll-Based Animations</h3>
+              <span class="lab-card__num tabular-nums">13 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.65rem;">
+              <div class="lab-scroll-track" id="lab-scroll-track" tabindex="0" aria-label="Scrollable progress demo">
+                <div class="lab-scroll-bar" id="lab-scroll-bar"></div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1.5rem;">Scroll down inside this frame to drive the sticky progress indicator.</p>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1.5rem;">Uses <code>transform: scaleX()</code> driven by scroll ratio.</p>
+                <p style="font-size:0.8rem; color:var(--accent-highlight);">End of scroll test container.</p>
+              </div>
+            </div>
+            <p class="lab-card__desc">Maps container scroll offset to CSS custom property <code>--lab-scroll</code> without layout thrash.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-scroll-bar</code>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="lab-card" data-lab-category="motion">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Infinite Marquee</h3>
+              <span class="lab-card__num tabular-nums">14 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-marquee">
+                <div class="lab-marquee__track">
+                  <span class="lab-marquee__item">Playwright</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Pytest</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Postman</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Active Directory</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Playwright</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Pytest</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Postman</span>
+                  <span class="lab-marquee__item">·</span>
+                  <span class="lab-marquee__item">Active Directory</span>
+                  <span class="lab-marquee__item">·</span>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Seamless dual-copy horizontal marquee with gradient edge masking and pause-on-hover.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-marquee</code>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="lab-card" data-lab-category="interactive">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Interactive Navigation Indicators</h3>
+              <span class="lab-card__num tabular-nums">15 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-nav-indicator" id="lab-nav-indicator" style="--active-tab: 0;" role="tablist" aria-label="Sliding indicator demo">
+                <span class="lab-nav-indicator__thumb" aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" data-tab-index="0">Manual</button>
+                <button type="button" role="tab" aria-selected="false" data-tab-index="1">API</button>
+                <button type="button" role="tab" aria-selected="false" data-tab-index="2">E2E</button>
+              </div>
+            </div>
+            <p class="lab-card__desc">Animated sliding thumb positioned via <code>translateX(calc(var(--active-tab) * 100%))</code>.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-nav-indicator</code>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="lab-card" data-lab-category="layout">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">CSS Grid Experiments</h3>
+              <span class="lab-card__num tabular-nums">16 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.75rem;">
+              <div class="lab-bento-grid" id="lab-demo-16">
+                <div class="lab-bento-grid__cell lab-bento-grid__cell--lead">Lead</div>
+                <div class="lab-bento-grid__cell">02</div>
+                <div class="lab-bento-grid__cell lab-bento-grid__cell--wide">03</div>
+                <div class="lab-bento-grid__cell">04</div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Asymmetric Bento spans switching dynamically between 2x2 and vertical hero track layouts.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-bento-grid</code>
+              <button type="button" class="btn btn--ghost btn--sm" id="lab-toggle-grid">Switch Layout</button>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="lab-card" data-lab-category="layout">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Modern Responsive Layouts</h3>
+              <span class="lab-card__num tabular-nums">17 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.75rem;">
+              <div class="lab-container-host" id="lab-demo-17">
+                <div class="lab-container-query">
+                  <div class="lab-container-query__box">Pane A</div>
+                  <div class="lab-container-query__box">Pane B</div>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Uses <code>@container (min-width: 220px)</code> so the component adapts to parent width, not viewport.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-container-query</code>
+              <button type="button" class="btn btn--ghost btn--sm" id="lab-toggle-container">Toggle Width</button>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="lab-card" data-lab-category="interactive">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Card Flip Animations</h3>
+              <span class="lab-card__num tabular-nums">18 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.75rem;">
+              <div class="lab-flip-scene">
+                <div class="lab-flip-card" id="lab-demo-18" tabindex="0" role="button" aria-pressed="false" aria-label="Flip 3D demo card">
+                  <div class="lab-flip-card__face lab-flip-card__face--front">
+                    <span style="font-weight:600; font-size:0.9rem;">Front Face — Hover or Click</span>
+                  </div>
+                  <div class="lab-flip-card__face lab-flip-card__face--back">
+                    <span style="font-weight:600; font-size:0.9rem;">Backface Revealed (180deg)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="lab-card__desc">Dual-sided 3D card using <code>rotateY(180deg)</code> and <code>backface-visibility: hidden</code>.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-flip-card</code>
+              <button type="button" class="btn btn--ghost btn--sm" id="lab-flip-btn">Flip Card</button>
+            </div>
+          </article>
+
+          <!-- 19 -->
+          <article class="lab-card" data-lab-category="lighting">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Spotlight Hover Effects</h3>
+              <span class="lab-card__num tabular-nums">19 / 20</span>
+            </div>
+            <div class="lab-card__stage" style="padding:0.75rem;">
+              <div class="lab-spotlight-card" id="lab-demo-19">
+                <strong style="display:block; font-size:0.92rem; margin-bottom:0.25rem;">Cursor-Tracked Spotlight</strong>
+                <span style="font-size:0.82rem; color:var(--text-muted);">Move pointer across this surface</span>
+              </div>
+            </div>
+            <p class="lab-card__desc">Radial light follows local pointer coordinates mapped to <code>--spot-x</code> and <code>--spot-y</code>.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-spotlight-card</code>
+            </div>
+          </article>
+
+          <!-- 20 -->
+          <article class="lab-card" data-lab-category="layout">
+            <div class="lab-card__head">
+              <h3 class="lab-card__title">Animated Gradient Typography</h3>
+              <span class="lab-card__num tabular-nums">20 / 20</span>
+            </div>
+            <div class="lab-card__stage">
+              <div class="lab-gradient-type" id="lab-demo-20">Break. Verify. Ship.</div>
+            </div>
+            <p class="lab-card__desc">Clips a multi-stop horizontal gradient directly into display typography using <code>background-clip: text</code>.</p>
+            <div class="lab-card__foot">
+              <code class="lab-class-code">.lab-gradient-type</code>
+              <button type="button" class="btn btn--ghost btn--sm" data-replay-target="lab-demo-20">Replay</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EDUCATION SECTION
+         =================================================================== -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Education</span>
+          <h2 class="section-title" id="education-heading">Academic Background</h2>
+          <p class="section-lead">Formal engineering degrees in Software Engineering and Computer Engineering.</p>
+        </header>
+
+        <div class="education-grid">
+          <article class="education-card reveal">
+            <div class="education-card__meta tabular-nums">Master's Degree · Double Degree · 2018–2020</div>
+            <h3 class="education-card__degree">Software Engineering</h3>
+            <p class="education-card__school">TalTech + University of Tartu</p>
+            <p class="education-card__note">Joint Master's program completed across Tallinn University of Technology and the University of Tartu.</p>
+          </article>
+
+          <article class="education-card reveal">
+            <div class="education-card__meta tabular-nums">Bachelor's Degree · 2013–2017</div>
+            <h3 class="education-card__degree">Computer Engineering</h3>
+            <p class="education-card__school">National Aviation Academy</p>
+            <p class="education-card__note">Undergraduate engineering foundation in computer systems, architecture, and software fundamentals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION
+         =================================================================== -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Contact</span>
+          <h2 class="section-title" id="contact-heading">Get in Touch</h2>
+          <p class="section-lead">Reach out directly by email or connect via LinkedIn and GitHub.</p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-cards reveal">
+            <article class="contact-card">
+              <span class="contact-card__label">Email</span>
+              <div class="contact-card__value">tahmazov.ismayil@gmail.com</div>
+              <div class="contact-card__action" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                <button type="button" class="btn btn--primary btn--sm" id="copy-email-btn" data-copy-text="tahmazov.ismayil@gmail.com">
+                  Copy Email
+                </button>
+                <a href="mailto:tahmazov.ismayil@gmail.com" class="btn btn--ghost btn--sm">
+                  Send Email
+                </a>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <span class="contact-card__label">Location</span>
+              <div class="contact-card__value">Baku, Azerbaijan</div>
+              <div class="contact-card__action">
+                <span style="font-size:0.84rem; color:var(--text-muted);">Available for QA &amp; IT roles</span>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <span class="contact-card__label">LinkedIn</span>
+              <div class="contact-card__value">Ismayil Tahmazov</div>
+              <div class="contact-card__action">
+                <a
+                  href="https://linkedin.com/in/ismayil-tahmazov-3bab17141"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--secondary btn--sm"
+                >
+                  Open LinkedIn
+                </a>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <span class="contact-card__label">GitHub</span>
+              <div class="contact-card__value">IsmayilOfficial</div>
+              <div class="contact-card__action">
+                <a
+                  href="https://github.com/IsmayilOfficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--secondary btn--sm"
+                >
+                  Open GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Honest Mailto Composer (launches user's email client, never fakes server submission) -->
+          <form class="mailto-panel reveal" id="mailto-form">
+            <h3 class="mailto-panel__title">Compose Direct Email</h3>
+            <p class="mailto-panel__desc">
+              Prepares a message directly in your local email application addressed to tahmazov.ismayil@gmail.com.
+            </p>
+            <div class="form-field">
+              <label for="mail-subject">Subject</label>
+              <input id="mail-subject" name="subject" type="text" placeholder="QA Engineer / IT Specialist Inquiry" required>
+            </div>
+            <div class="form-field">
+              <label for="mail-body">Message</label>
+              <textarea id="mail-body" name="body" rows="4" placeholder="Hello Ismayil..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Open in Email Client</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__meta">
+        <strong>© 2026 Ismayil Tahmazov. All rights reserved.</strong>
+        <span>QA Engineer | IT Specialist · Baku, Azerbaijan</span>
+      </div>
+
+      <div class="site-footer__links">
+        <a href="mailto:tahmazov.ismayil@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/ismayil-tahmazov-3bab17141" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/IsmayilOfficial" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./Info/">Original Info Demo</a>
+        <a href="./CSS_Card_Animation/">Original Card Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="project-card__meta" id="modal-meta"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">✕</button>
+      </div>
+      <img class="modal-img" id="modal-img" src="" alt="" referrerpolicy="no-referrer">
+      <p id="modal-desc" style="color:var(--text-secondary);"></p>
+      <p id="modal-note" style="font-size:0.9rem; color:var(--text-muted);"></p>
+    </div>
+  </div>
+
+  <!-- Toast & Back-to-Top -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Modular JavaScript -->
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

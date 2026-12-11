@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Responsive Media Queries (Desktop, Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .hero-grid,
+  .about-grid,
+  .contact-layout,
+  .legacy-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 2.5rem;
+  }
+
+  .hero-visual {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+  .skills-grid,
+  .lab-grid,
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 62px;
+  }
+
+  .floating-badge--tl {
+    left: 0.5rem;
+    top: 0.75rem;
+  }
+
+  .floating-badge--tr {
+    right: 0.5rem;
+    top: auto;
+    bottom: 6.2rem;
+  }
+
+  .floating-badge--br {
+    right: 0.5rem;
+    bottom: 3rem;
+  }
+
+  .metrics-grid,
+  .projects-grid,
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 1.65rem;
+  }
+
+  .timeline::before {
+    left: 0.35rem;
+  }
+
+  .timeline-item__node {
+    left: -1.68rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .filter-bar {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
