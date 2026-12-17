@@ -316,12 +316,39 @@
           <p class="section-lead">Filter by discipline or hover any card for interactive 3D tilt and spotlight lighting. Select a skill badge to inspect its context.</p>
         </header>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Skill category filter">
-          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="qa">QA &amp; Testing</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">Automation</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Development</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="it">IT Support</button>
+        <div class="skills-toolbar reveal">
+          <div class="filter-bar" role="tablist" aria-label="Skill category filter">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="qa">QA &amp; Testing</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">Automation</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Development</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="it">IT Support</button>
+          </div>
+
+          <div class="skills-search">
+            <label for="skill-search" class="sr-only">Filter skills by keyword</label>
+            <svg class="skills-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="skill-search"
+              class="skills-search__input"
+              placeholder="Search skills (e.g. Playwright, Jira, DNS)..."
+              autocomplete="off"
+              aria-controls="skills-grid"
+            >
+            <button
+              type="button"
+              id="skill-search-clear"
+              class="skills-search__clear"
+              aria-label="Clear skill search"
+              hidden
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         <div class="skills-grid reveal" id="skills-grid">
@@ -391,6 +418,11 @@
               <button type="button" class="skill-item" data-skill-note="1C 8.3 enterprise software support and issue resolution.">1C 8.3</button>
             </div>
           </article>
+        </div>
+
+        <div class="skills-empty" id="skills-empty" role="status" aria-live="polite" hidden>
+          <p id="skills-empty-text">No matching skills found.</p>
+          <button type="button" class="btn btn--secondary btn--sm" id="skills-reset-btn">Reset Filters</button>
         </div>
 
         <p class="skill-inspector" id="skill-inspector" aria-live="polite">

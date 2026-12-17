@@ -112,22 +112,108 @@ export function initSkillFiltersAndInspector() {
   const cards = Array.from(document.querySelectorAll('[data-skill-category]'));
   const inspector = document.getElementById('skill-inspector');
   const skillButtons = Array.from(document.querySelectorAll('.skill-item[data-skill-note]'));
+  const searchInput = document.getElementById('skill-search');
+  const clearBtn = document.getElementById('skill-search-clear');
+  const emptyState = document.getElementById('skills-empty');
+  const emptyText = document.getElementById('skills-empty-text');
+  const resetBtn = document.getElementById('skills-reset-btn');
+
+  let activeCategory = 'all';
+  let searchQuery = '';
+
+  const applyFilters = () => {
+    const query = searchQuery.trim().toLowerCase();
+    let visibleCardsCount = 0;
+
+    if (clearBtn) {
+      clearBtn.hidden = query.length === 0;
+    }
+
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-skill-category');
+      const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+      const cardSkills = Array.from(card.querySelectorAll('.skill-item'));
+      const countEl = card.querySelector('.skill-card__count');
+      let visibleInCard = 0;
+
+      cardSkills.forEach((btn) => {
+        const label = (btn.textContent || '').toLowerCase();
+        const matchesQuery = !query || label.includes(query);
+        btn.classList.toggle('is-hidden', !matchesQuery);
+        if (matchesQuery) visibleInCard += 1;
+      });
+
+      const showCard = matchesCategory && visibleInCard > 0;
+      card.classList.toggle('is-filtered-out', !showCard);
+
+      if (countEl) {
+        countEl.textContent = query
+          ? `${visibleInCard} / ${cardSkills.length} skills`
+          : `${cardSkills.length} skills`;
+      }
+
+      if (showCard) visibleCardsCount += 1;
+    });
+
+    if (emptyState) {
+      const hasNoMatches = visibleCardsCount === 0;
+      emptyState.hidden = !hasNoMatches;
+      if (hasNoMatches && emptyText) {
+        emptyText.textContent = query
+          ? `No skill badges match "${searchQuery.trim()}".`
+          : 'No skills found in this category.';
+      }
+    }
+  };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const target = tab.getAttribute('data-skill-filter');
+      activeCategory = tab.getAttribute('data-skill-filter') || 'all';
       tabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-
-      cards.forEach((card) => {
-        const cat = card.getAttribute('data-skill-category');
-        const show = target === 'all' || cat === target;
-        card.classList.toggle('is-filtered-out', !show);
-      });
+      applyFilters();
     });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      applyFilters();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchInput.value) {
+        e.preventDefault();
+        searchInput.value = '';
+        searchQuery = '';
+        applyFilters();
+      }
+    });
+  }
+
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.focus();
+    }
+    searchQuery = '';
+    applyFilters();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeCategory = 'all';
+    searchQuery = '';
+    if (searchInput) searchInput.value = '';
+    tabs.forEach((t) => {
+      const isAll = t.getAttribute('data-skill-filter') === 'all';
+      t.classList.toggle('is-active', isAll);
+      t.setAttribute('aria-selected', String(isAll));
+    });
+    applyFilters();
+    searchInput?.focus();
   });
 
   skillButtons.forEach((btn) => {

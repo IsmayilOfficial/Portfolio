@@ -39,6 +39,11 @@
   .education-grid {
     grid-template-columns: 1fr;
   }
+
+  .skills-search {
+    max-width: none;
+    width: 100%;
+  }
 }
 
 @media (max-width: 640px) {
