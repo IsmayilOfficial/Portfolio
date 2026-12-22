@@ -261,3 +261,94 @@ export function initCustomCursor() {
     return enabled;
   };
 }
+
+export function burstSuccessParticles(anchorEl) {
+  if (prefersReducedMotion()) return;
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  canvas.width = vw * dpr;
+  canvas.height = vh * dpr;
+  canvas.setAttribute('aria-hidden', 'true');
+  Object.assign(canvas.style, {
+    position: 'fixed',
+    inset: '0',
+    width: '100vw',
+    height: '100vh',
+    pointerEvents: 'none',
+    zIndex: '170',
+  });
+  document.body.appendChild(canvas);
+  ctx.scale(dpr, dpr);
+
+  const rect = anchorEl && typeof anchorEl.getBoundingClientRect === 'function'
+    ? anchorEl.getBoundingClientRect()
+    : { left: vw / 2, top: vh / 2, width: 0, height: 0 };
+
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const palette = ['#8B5CF6', '#3B82F6', '#22D3EE', '#10B981', '#F8FAFC'];
+
+  const pieces = Array.from({ length: 20 }, (_, idx) => {
+    const angle = (-Math.PI / 2) + ((Math.random() - 0.5) * Math.PI * 1.45);
+    const speed = 2.4 + Math.random() * 3.8;
+    return {
+      x: originX,
+      y: originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.1,
+      size: 3 + Math.random() * 3.5,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.24,
+      color: palette[idx % palette.length],
+      rect: idx % 2 === 0,
+      life: 1,
+    };
+  });
+
+  const start = performance.now();
+  const duration = 700;
+
+  const tick = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(1, elapsed / duration);
+    ctx.clearRect(0, 0, vw, vh);
+
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.16;
+      p.vx *= 0.985;
+      p.rot += p.vRot;
+      p.life = Math.max(0, 1 - progress);
+
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.rect) {
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (progress < 1) {
+      window.requestAnimationFrame(tick);
+    } else {
+      canvas.remove();
+    }
+  };
+
+  window.requestAnimationFrame(tick);
+}
+

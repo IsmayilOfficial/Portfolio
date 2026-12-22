@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import { createLabAudio } from './audio.js';
+import { burstSuccessParticles } from './animations.js';
 
 let toastTimer = null;
 
@@ -524,6 +525,8 @@ export function initCssLab(toggleGlobalCursor) {
 
 export function initContactActions() {
   const copyBtn = document.getElementById('copy-email-btn');
+  let copyResetTimer = null;
+
   copyBtn?.addEventListener('click', async () => {
     const email = copyBtn.getAttribute('data-copy-text') || 'tahmazov.ismayil@gmail.com';
     try {
@@ -539,6 +542,12 @@ export function initContactActions() {
         document.execCommand('copy');
         tmp.remove();
       }
+      burstSuccessParticles(copyBtn);
+      copyBtn.textContent = 'Copied!';
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Email';
+      }, 1800);
       showToast(`Copied ${email}`);
     } catch {
       showToast('Unable to copy automatically — please use Send Email');
@@ -550,8 +559,10 @@ export function initContactActions() {
     e.preventDefault();
     const subjectInput = document.getElementById('mail-subject');
     const bodyInput = document.getElementById('mail-body');
+    const submitBtn = mailtoForm.querySelector('button[type="submit"]');
     const subject = encodeURIComponent(subjectInput?.value.trim() || 'Portfolio Inquiry');
     const body = encodeURIComponent(bodyInput?.value.trim() || '');
+    burstSuccessParticles(submitBtn || mailtoForm);
     window.location.href = `mailto:tahmazov.ismayil@gmail.com?subject=${subject}&body=${body}`;
     showToast('Opening your email client...');
   });
