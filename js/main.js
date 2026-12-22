@@ -20,6 +20,8 @@ import {
   initContactActions,
 } from './interactions.js';
 
+import { initTestScenarioGenerator } from './qa-generator.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
   initMobileMenu();
@@ -33,4 +35,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjects();
   initCssLab(toggleGlobalCursor);
   initContactActions();
+  initTestScenarioGenerator();
 });

@@ -430,6 +430,78 @@
         </p>
 
         <div id="qa-recharts-root" class="qa-chart-host reveal" aria-label="Interactive QA testing pass rates and bug detection chart"></div>
+
+        <!-- Interactive Test Scenario & Pytest Template Generator -->
+        <div class="qa-generator-panel reveal" id="qa-generator" aria-labelledby="qa-gen-heading">
+          <div class="qa-generator-panel__header">
+            <div>
+              <h3 class="qa-chart-panel__title" id="qa-gen-heading">Interactive Test Scenario &amp; Pytest Generator</h3>
+              <p class="qa-chart-panel__subtitle">Select an application type and coverage options to generate structured QA scenarios and a ready-to-run Python/Pytest template.</p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" id="gen-regenerate-btn">Generate Template</button>
+          </div>
+
+          <div class="qa-gen-controls">
+            <div class="filter-bar qa-gen-tabs" role="tablist" aria-label="Target application type">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-gen-app="web">Web App (UI)</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gen-app="api">REST API</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gen-app="ecommerce">E-Commerce</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gen-app="admin">Admin RBAC</button>
+            </div>
+
+            <div class="qa-gen-inputs">
+              <div class="qa-gen-field">
+                <label for="gen-runner">Runner</label>
+                <select id="gen-runner">
+                  <option value="playwright">Playwright + Pytest</option>
+                  <option value="selenium">Selenium + Pytest</option>
+                  <option value="requests" disabled>Requests + Pytest</option>
+                </select>
+              </div>
+              <div class="qa-gen-field qa-gen-field--wide">
+                <label for="gen-url">Base URL</label>
+                <input id="gen-url" type="url" value="https://app.example.com" placeholder="https://app.example.com">
+              </div>
+            </div>
+
+            <div class="qa-gen-checks" role="group" aria-label="Test template options">
+              <label class="qa-check">
+                <input type="checkbox" id="gen-opt-positive" checked>
+                <span>Positive Flows</span>
+              </label>
+              <label class="qa-check">
+                <input type="checkbox" id="gen-opt-negative" checked>
+                <span>Negative &amp; Edge Cases</span>
+              </label>
+              <label class="qa-check">
+                <input type="checkbox" id="gen-opt-param" checked>
+                <span>@pytest.mark.parametrize</span>
+              </label>
+              <label class="qa-check">
+                <input type="checkbox" id="gen-opt-fixture" checked>
+                <span>Pytest Fixtures</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="qa-gen-workspace">
+            <div class="qa-gen-scenarios">
+              <h4 class="qa-gen-subhead">Generated Test Scenarios</h4>
+              <ul class="qa-scenario-list" id="gen-scenarios-list"></ul>
+            </div>
+
+            <div class="qa-gen-code">
+              <div class="qa-gen-code__bar">
+                <code class="lab-class-code" id="gen-filename">test_web_app.py</code>
+                <div class="qa-gen-code__actions">
+                  <button type="button" class="btn btn--ghost btn--sm" id="gen-copy-btn">Copy Code</button>
+                  <button type="button" class="btn btn--primary btn--sm" id="gen-download-btn">Download .py</button>
+                </div>
+              </div>
+              <pre class="qa-gen-pre"><code id="gen-code-output"></code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

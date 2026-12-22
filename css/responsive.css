@@ -36,7 +36,8 @@
 
   .skills-grid,
   .lab-grid,
-  .education-grid {
+  .education-grid,
+  .qa-gen-workspace {
     grid-template-columns: 1fr;
   }
 

@@ -1012,6 +1012,173 @@ body.has-custom-cursor.is-cursor-hover .custom-cursor {
   color: var(--text-muted);
 }
 
+/* Interactive Test Scenario & Pytest Generator */
+.qa-generator-panel {
+  margin-top: 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.qa-generator-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.qa-gen-controls {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.qa-gen-tabs {
+  margin-bottom: 0;
+}
+
+.qa-gen-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.qa-gen-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 200px;
+}
+
+.qa-gen-field--wide {
+  flex: 1 1 280px;
+}
+
+.qa-gen-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.qa-gen-field select,
+.qa-gen-field input {
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.qa-gen-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.35rem;
+}
+
+.qa-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.qa-check input {
+  accent-color: var(--accent-primary);
+  width: 16px;
+  height: 16px;
+}
+
+.qa-gen-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.qa-gen-subhead {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.qa-scenario-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.qa-scenario-item {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.qa-scenario-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.qa-scenario-item__id {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-highlight);
+}
+
+.qa-scenario-item__expected {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.qa-gen-code {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.qa-gen-code__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+}
+
+.qa-gen-code__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qa-gen-pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-height: 360px;
+}
+
 /* ==========================================================================
    Experience Timeline
    ========================================================================== */
