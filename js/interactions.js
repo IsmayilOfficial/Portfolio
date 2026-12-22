@@ -2,6 +2,8 @@
    Interactive Controls, Filters, CSS Lab, Modals & Contact Actions
    ========================================================================== */
 
+import { createLabAudio } from './audio.js';
+
 let toastTimer = null;
 
 export function showToast(message) {
@@ -320,12 +322,39 @@ export function initProjects() {
 }
 
 export function initCssLab(toggleGlobalCursor) {
+  const labAudio = createLabAudio();
+  const audioToggleBtn = document.getElementById('lab-audio-toggle');
+  const audioIconOff = document.getElementById('lab-audio-icon-off');
+  const audioIconOn = document.getElementById('lab-audio-icon-on');
+  const audioLabel = document.getElementById('lab-audio-label');
+
+  const syncAudioUI = (isOn) => {
+    if (!audioToggleBtn) return;
+    audioToggleBtn.setAttribute('aria-pressed', String(isOn));
+    if (audioIconOff && audioIconOn) {
+      audioIconOff.hidden = isOn;
+      audioIconOn.hidden = !isOn;
+    }
+    if (audioLabel) {
+      audioLabel.textContent = isOn ? 'Sound: On' : 'Sound: Off';
+    }
+  };
+
+  syncAudioUI(labAudio.isEnabled());
+
+  audioToggleBtn?.addEventListener('click', () => {
+    const next = labAudio.toggle();
+    syncAudioUI(next);
+    showToast(next ? 'CSS Lab audio feedback enabled' : 'CSS Lab audio feedback muted');
+  });
+
   // Filter tabs
   const filterTabs = Array.from(document.querySelectorAll('[data-lab-filter]'));
   const labCards = Array.from(document.querySelectorAll('[data-lab-category]'));
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      labAudio.playClick();
       const filter = tab.getAttribute('data-lab-filter');
       filterTabs.forEach((t) => {
         const active = t === tab;
@@ -337,6 +366,25 @@ export function initCssLab(toggleGlobalCursor) {
         const cat = card.getAttribute('data-lab-category');
         card.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
       });
+    });
+  });
+
+  // Subtle hover hum and control click cues on Lab cards
+  labCards.forEach((card) => {
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+        labAudio.playHoverHum();
+      }
+    });
+
+    card.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+      if (!btn) return;
+      if (btn.hasAttribute('data-replay-target')) {
+        labAudio.playReplayChime();
+      } else {
+        labAudio.playClick();
+      }
     });
   });
 
@@ -385,6 +433,7 @@ export function initCssLab(toggleGlobalCursor) {
   });
 
   document.getElementById('lab-replay-all')?.addEventListener('click', () => {
+    labAudio.playReplayChime();
     ['lab-demo-1', 'lab-demo-6', 'lab-demo-7', 'lab-demo-10', 'lab-demo-20'].forEach((id) => {
       replayElement(document.getElementById(id));
     });

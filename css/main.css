@@ -1244,6 +1244,19 @@ body.has-custom-cursor.is-cursor-hover .custom-cursor {
   margin-bottom: 2rem;
 }
 
+.lab-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lab-audio-toggle[aria-pressed="true"] {
+  border-color: var(--accent-highlight);
+  color: var(--accent-highlight);
+  background: var(--accent-highlight-soft);
+}
+
 .lab-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
