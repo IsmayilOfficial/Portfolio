@@ -212,12 +212,9 @@
             </div>
           </div>
 
-          <div class="profile-replace-control">
-            <span>Ismayil Tahmazov · Baku, Azerbaijan</span>
-            <input type="file" id="profile-upload" accept="image/*" hidden>
-            <button type="button" class="profile-replace-btn" id="profile-upload-btn">
-              Change photo
-            </button>
+          <div class="hero-availability">
+            <span class="hero-availability__tag">Open to Work</span>
+            <span class="hero-availability__text">QA Engineer &amp; IT Specialist · Baku / Remote</span>
           </div>
         </div>
       </div>
@@ -311,19 +308,67 @@
     <section class="section" id="skills" aria-labelledby="skills-heading">
       <div class="container">
         <header class="section-header reveal">
-          <span class="section-kicker">Skills Showcase</span>
+          <span class="section-kicker">Skills &amp; QA Lab</span>
           <h2 class="section-title" id="skills-heading">Core Testing, Automation, Development &amp; IT Capabilities</h2>
-          <p class="section-lead">Filter by discipline or hover any card for interactive 3D tilt and spotlight lighting. Select a skill badge to inspect its context.</p>
+          <p class="section-lead">Switch between the searchable Skill Matrix, QA Metrics Chart, Pytest Generator, and live Postman-style API Validator.</p>
         </header>
 
-        <div class="skills-toolbar reveal">
-          <div class="filter-bar" role="tablist" aria-label="Skill category filter">
-            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="qa">QA &amp; Testing</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">Automation</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Development</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="it">IT Support</button>
-          </div>
+        <div class="skills-mode-bar reveal" role="tablist" aria-label="Skills and QA Lab views">
+          <button
+            type="button"
+            class="skills-mode-tab is-active"
+            role="tab"
+            id="qa-tab-btn-matrix"
+            aria-selected="true"
+            aria-controls="qa-panel-matrix"
+            data-qa-tab="matrix"
+          >
+            Skill Matrix
+          </button>
+          <button
+            type="button"
+            class="skills-mode-tab"
+            role="tab"
+            id="qa-tab-btn-chart"
+            aria-selected="false"
+            aria-controls="qa-panel-chart"
+            data-qa-tab="chart"
+          >
+            QA Metrics Chart
+          </button>
+          <button
+            type="button"
+            class="skills-mode-tab"
+            role="tab"
+            id="qa-tab-btn-generator"
+            aria-selected="false"
+            aria-controls="qa-panel-generator"
+            data-qa-tab="generator"
+          >
+            Pytest Generator
+          </button>
+          <button
+            type="button"
+            class="skills-mode-tab"
+            role="tab"
+            id="qa-tab-btn-api"
+            aria-selected="false"
+            aria-controls="qa-panel-api"
+            data-qa-tab="api"
+          >
+            API Validator
+          </button>
+        </div>
+
+        <div class="qa-workbench-panel" id="qa-panel-matrix" role="tabpanel" aria-labelledby="qa-tab-btn-matrix">
+          <div class="skills-toolbar reveal">
+            <div class="filter-bar" role="tablist" aria-label="Skill category filter">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="qa">QA &amp; Testing</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="automation">Automation</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools &amp; Development</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="it">IT Support</button>
+            </div>
 
           <div class="skills-search">
             <label for="skill-search" class="sr-only">Filter skills by keyword</label>
@@ -425,14 +470,18 @@
           <button type="button" class="btn btn--secondary btn--sm" id="skills-reset-btn">Reset Filters</button>
         </div>
 
-        <p class="skill-inspector" id="skill-inspector" aria-live="polite">
-          Click any skill badge above to view how it applies to my QA and IT work.
-        </p>
+          <p class="skill-inspector" id="skill-inspector" aria-live="polite">
+            Click any skill badge above to view how it applies to my QA and IT work.
+          </p>
+        </div>
 
-        <div id="qa-recharts-root" class="qa-chart-host reveal" aria-label="Interactive QA testing pass rates and bug detection chart"></div>
+        <div class="qa-workbench-panel" id="qa-panel-chart" role="tabpanel" aria-labelledby="qa-tab-btn-chart" hidden>
+          <div id="qa-recharts-root" class="qa-chart-host" aria-label="Interactive QA testing pass rates and bug detection chart"></div>
+        </div>
 
         <!-- Interactive Test Scenario & Pytest Template Generator -->
-        <div class="qa-generator-panel reveal" id="qa-generator" aria-labelledby="qa-gen-heading">
+        <div class="qa-workbench-panel" id="qa-panel-generator" role="tabpanel" aria-labelledby="qa-tab-btn-generator" hidden>
+          <div class="qa-generator-panel" id="qa-generator" aria-labelledby="qa-gen-heading">
           <div class="qa-generator-panel__header">
             <div>
               <h3 class="qa-chart-panel__title" id="qa-gen-heading">Interactive Test Scenario &amp; Pytest Generator</h3>
@@ -499,6 +548,74 @@
                 </div>
               </div>
               <pre class="qa-gen-pre"><code id="gen-code-output"></code></pre>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Interactive Postman-Style API Request & Schema Validation Simulator -->
+        <div class="qa-workbench-panel" id="qa-panel-api" role="tabpanel" aria-labelledby="qa-tab-btn-api" hidden>
+          <div class="qa-generator-panel" id="qa-api-validator" aria-labelledby="qa-api-heading">
+            <div class="qa-generator-panel__header">
+              <div>
+                <h3 class="qa-chart-panel__title" id="qa-api-heading">Postman-Style API Request &amp; Schema Validator</h3>
+                <p class="qa-chart-panel__subtitle">Execute live requests against local Express QA endpoints, toggle simulated backend regressions, and inspect automated schema assertions.</p>
+              </div>
+              <button type="button" class="btn btn--primary btn--sm" id="api-send-btn">Send Request</button>
+            </div>
+
+            <div class="qa-gen-controls">
+              <div class="qa-gen-inputs">
+                <div class="qa-gen-field qa-gen-field--wide">
+                  <label for="api-preset-select">QA Test Request Preset</label>
+                  <select id="api-preset-select">
+                    <option value="profile_ok">GET Profile Schema (200 OK)</option>
+                    <option value="order_valid">POST Valid Order (201 Created)</option>
+                    <option value="order_invalid">POST Invalid Payload (Negative QA Test · 422)</option>
+                    <option value="auth_401">GET Protected Endpoint (401 Unauthorized)</option>
+                  </select>
+                </div>
+                <div class="qa-gen-field qa-gen-field--wide">
+                  <label>Endpoint</label>
+                  <div class="qa-api-endpoint-bar">
+                    <span class="qa-api-method" id="api-method-badge">GET</span>
+                    <code class="qa-api-url" id="api-url-display">/api/qa-sandbox/profile</code>
+                  </div>
+                </div>
+              </div>
+
+              <div class="qa-api-options-row" id="api-defect-wrap">
+                <label class="qa-check">
+                  <input type="checkbox" id="api-simulate-defect">
+                  <span>Simulate Backend Regression (returns malformed type or skips validation)</span>
+                </label>
+              </div>
+
+              <div class="qa-api-body-field" id="api-body-wrap" hidden>
+                <label for="api-request-body">JSON Request Body</label>
+                <textarea id="api-request-body" class="qa-api-textarea" rows="5" spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="qa-gen-workspace">
+              <div class="qa-api-assertions">
+                <div class="qa-api-assert-head">
+                  <h4 class="qa-gen-subhead" style="margin-bottom:0;">Automated Test Assertions</h4>
+                  <span class="qa-api-assert-summary" id="api-assertions-summary">Pending</span>
+                </div>
+                <ul class="qa-api-assert-list" id="api-assertions-list"></ul>
+              </div>
+
+              <div class="qa-gen-code">
+                <div class="qa-gen-code__bar">
+                  <div class="qa-api-res-meta">
+                    <span class="qa-api-status" id="api-response-status">HTTP 200</span>
+                    <span class="qa-api-latency tabular-nums" id="api-response-latency">-- ms</span>
+                  </div>
+                  <button type="button" class="btn btn--ghost btn--sm" id="api-copy-pm-btn">Copy Postman Script</button>
+                </div>
+                <pre class="qa-gen-pre"><code id="api-response-json"></code></pre>
+              </div>
             </div>
           </div>
         </div>
@@ -601,6 +718,14 @@
                 </button>
                 <button
                   type="button"
+                  class="btn btn--secondary btn--sm"
+                  data-open-project="gta"
+                  data-open-tab="testplan"
+                >
+                  QA Sample
+                </button>
+                <button
+                  type="button"
                   class="btn btn--ghost btn--sm"
                   aria-expanded="false"
                   aria-controls="proj-extra-1"
@@ -645,6 +770,14 @@
                 </button>
                 <button
                   type="button"
+                  class="btn btn--secondary btn--sm"
+                  data-open-project="csharp"
+                  data-open-tab="testplan"
+                >
+                  QA Sample
+                </button>
+                <button
+                  type="button"
                   class="btn btn--ghost btn--sm"
                   aria-expanded="false"
                   aria-controls="proj-extra-2"
@@ -652,6 +785,14 @@
                 >
                   Details
                 </button>
+                <a
+                  href="https://github.com/IsmayilOfficial/C-master"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--ghost btn--sm"
+                >
+                  GitHub Repo
+                </a>
               </div>
             </div>
           </article>
@@ -686,6 +827,14 @@
                   data-open-project="ainews"
                 >
                   View Project
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm"
+                  data-open-project="ainews"
+                  data-open-tab="testplan"
+                >
+                  QA Sample
                 </button>
                 <button
                   type="button"
@@ -1202,6 +1351,13 @@
             </div>
           </article>
         </div>
+
+        <div class="lab-expand-bar" id="lab-expand-bar">
+          <span class="lab-expand-status tabular-nums" id="lab-count-status">Showing 6 of 20 CSS demos</span>
+          <button type="button" class="btn btn--secondary btn--sm" id="lab-show-all-btn" aria-expanded="false">
+            Show All 20 Demos
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1348,9 +1504,46 @@
         </div>
         <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">✕</button>
       </div>
-      <img class="modal-img" id="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" referrerpolicy="no-referrer">
-      <p id="modal-desc" style="color:var(--text-secondary);"></p>
-      <p id="modal-note" style="font-size:0.9rem; color:var(--text-muted);"></p>
+
+      <div class="modal-tabs" role="tablist" aria-label="Project view and QA artifacts">
+        <button type="button" class="filter-tab is-active" role="tab" id="modal-tab-btn-overview" aria-selected="true" aria-controls="modal-panel-overview" data-modal-tab="overview">Overview</button>
+        <button type="button" class="filter-tab" role="tab" id="modal-tab-btn-testplan" aria-selected="false" aria-controls="modal-panel-testplan" data-modal-tab="testplan">Test Plan Sample</button>
+        <button type="button" class="filter-tab" role="tab" id="modal-tab-btn-bugreport" aria-selected="false" aria-controls="modal-panel-bugreport" data-modal-tab="bugreport">Bug Report Sample</button>
+      </div>
+
+      <div class="modal-tabpanel" id="modal-panel-overview" role="tabpanel" aria-labelledby="modal-tab-btn-overview">
+        <img class="modal-img" id="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" referrerpolicy="no-referrer">
+        <p id="modal-desc" style="color:var(--text-secondary);"></p>
+        <p id="modal-note" style="font-size:0.9rem; color:var(--text-muted);"></p>
+        <div id="modal-repo-wrap" hidden>
+          <a
+            id="modal-repo-link"
+            href="https://github.com/IsmayilOfficial/C-master"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary btn--sm"
+          >
+            Open on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="modal-tabpanel" id="modal-panel-testplan" role="tabpanel" aria-labelledby="modal-tab-btn-testplan" hidden>
+        <div class="qa-artifact-head">
+          <span class="qa-artifact-tag">Sample QA Test Plan · Portfolio Artifact</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="modal-copy-testplan">Copy Test Plan</button>
+        </div>
+        <p class="qa-artifact-scope" id="modal-testplan-scope"></p>
+        <div class="qa-testcase-list" id="modal-testcases"></div>
+      </div>
+
+      <div class="modal-tabpanel" id="modal-panel-bugreport" role="tabpanel" aria-labelledby="modal-tab-btn-bugreport" hidden>
+        <div class="qa-artifact-head">
+          <span class="qa-artifact-tag">Sample Bug Report · Jira Format</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="modal-copy-bug">Copy Bug Report</button>
+        </div>
+        <div class="qa-bug-card" id="modal-bug-card"></div>
+      </div>
     </div>
   </div>
 

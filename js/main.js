@@ -14,6 +14,7 @@ import {
   initThemeSwitcher,
   initMobileMenu,
   initImageFallbacksAndProfilePreview,
+  initSkillsTabs,
   initSkillFiltersAndInspector,
   initProjects,
   initCssLab,
@@ -21,6 +22,7 @@ import {
 } from './interactions.js';
 
 import { initTestScenarioGenerator } from './qa-generator.js';
+import { initApiValidator } from './qa-api-lab.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
@@ -31,9 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgressAndReveals();
   initTiltCards();
   const toggleGlobalCursor = initCustomCursor();
+  initSkillsTabs();
   initSkillFiltersAndInspector();
   initProjects();
   initCssLab(toggleGlobalCursor);
   initContactActions();
   initTestScenarioGenerator();
+  initApiValidator();
 });

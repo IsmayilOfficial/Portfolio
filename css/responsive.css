@@ -90,9 +90,12 @@
     width: 100%;
   }
 
-  .filter-bar {
+  .filter-bar,
+  .skills-mode-bar,
+  .modal-tabs {
     width: 100%;
     overflow-x: auto;
+    flex-wrap: nowrap;
   }
 
   .back-to-top {

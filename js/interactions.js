@@ -4,8 +4,24 @@
 
 import { createLabAudio } from './audio.js';
 import { burstSuccessParticles } from './animations.js';
+import { LAB_CSS_SNIPPETS } from './css-lab-snippets.js';
 
 let toastTimer = null;
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const tmp = document.createElement('textarea');
+  tmp.value = text;
+  tmp.style.position = 'fixed';
+  tmp.style.opacity = '0';
+  document.body.appendChild(tmp);
+  tmp.select();
+  document.execCommand('copy');
+  tmp.remove();
+}
 
 export function showToast(message) {
   const toast = document.getElementById('toast');
@@ -92,22 +108,52 @@ export function initImageFallbacksAndProfilePreview() {
       img.parentElement?.classList.add('is-fallback');
     });
   });
+}
 
-  // Allow easy preview replacement of the profile placeholder
-  const uploadInput = document.getElementById('profile-upload');
-  const uploadBtn = document.getElementById('profile-upload-btn');
-  if (uploadInput && uploadBtn && profileImg && profileInner) {
-    uploadBtn.addEventListener('click', () => uploadInput.click());
-    uploadInput.addEventListener('change', () => {
-      const file = uploadInput.files?.[0];
-      if (!file) return;
-      const objectUrl = URL.createObjectURL(file);
-      profileInner.classList.remove('is-fallback');
-      profileImg.src = objectUrl;
-      profileImg.alt = `Uploaded profile portrait preview: ${file.name}`;
-      showToast('Profile photo preview updated');
+export function initSkillsTabs() {
+  const modeTabs = Array.from(document.querySelectorAll('[data-qa-tab]'));
+  const panels = {
+    matrix: document.getElementById('qa-panel-matrix'),
+    chart: document.getElementById('qa-panel-chart'),
+    generator: document.getElementById('qa-panel-generator'),
+    api: document.getElementById('qa-panel-api'),
+  };
+  if (!modeTabs.length) return;
+
+  const activateTab = (tabKey, focusTab = false) => {
+    modeTabs.forEach((btn) => {
+      const active = btn.getAttribute('data-qa-tab') === tabKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+      if (active && focusTab) btn.focus();
     });
-  }
+
+    Object.entries(panels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== tabKey;
+    });
+
+    if (tabKey === 'chart') {
+      window.requestAnimationFrame(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  };
+
+  modeTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-qa-tab') || 'matrix';
+      activateTab(key);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      const nextBtn = modeTabs[(idx + dir + modeTabs.length) % modeTabs.length];
+      const nextKey = nextBtn?.getAttribute('data-qa-tab') || 'matrix';
+      activateTab(nextKey, true);
+    });
+  });
 }
 
 export function initSkillFiltersAndInspector() {
@@ -245,7 +291,7 @@ export function initProjects() {
     });
   });
 
-  // Project Detail Modal (honest details, no invented live URLs)
+  // Project Detail Modal + Sample QA Test Plan & Bug Report Artifacts
   const projectData = {
     gta: {
       meta: 'Game Development · Prototype',
@@ -254,6 +300,44 @@ export function initProjects() {
       alt: 'GTA-Like Game driving and walking mechanics visual preview',
       desc: 'A game development project featuring driving and walking mechanics.',
       note: 'Status: In development (local prototype — no public deployed URL). Focuses on character movement, vehicle entry/exit transitions, and driving physics.',
+      testPlan: {
+        scope: 'Sample state-transition, input handling, and collision QA suite for on-foot walking and vehicle driving modes.',
+        cases: [
+          {
+            id: 'TC-GTA-01',
+            title: 'Enter and exit vehicle state transition',
+            steps: 'Walk within 2m interaction radius of stationary car -> press interaction key -> verify camera & control swap -> exit vehicle.',
+            expected: 'Player transitions smoothly to driver seat, vehicle HUD activates, and on-foot collider re-enables cleanly on exit.',
+          },
+          {
+            id: 'TC-GTA-02',
+            title: 'High-speed braking and boundary collision check',
+            steps: 'Accelerate vehicle to top speed -> hold brake while steering into curb/wall collider -> inspect chassis response.',
+            expected: 'Vehicle decelerates without clipping through static world geometry or locking steering input.',
+          },
+          {
+            id: 'TC-GTA-03',
+            title: 'Rapid toggle stress test (Walk <-> Drive)',
+            steps: 'Trigger vehicle entry and exit inputs repeatedly within 3 seconds on sloped terrain.',
+            expected: 'Input cooldown prevents duplicate camera spawn, orphaned player state, or falling under terrain.',
+          },
+        ],
+      },
+      bugReport: {
+        id: 'BUG-GTA-014',
+        title: 'Player character clips into door collider when exiting vehicle parked beside wall',
+        severity: 'Major',
+        priority: 'High',
+        environment: 'Local Prototype Build · Windows 11 · 1920x1080',
+        preconditions: 'Vehicle parked with driver-side door < 0.8m from a static building wall collider.',
+        steps: [
+          'Drive vehicle flush alongside a static building wall on the driver side.',
+          'Bring vehicle speed to 0 and press Exit Vehicle key.',
+          'Attempt forward walking movement immediately after exit animation.',
+        ],
+        expected: 'Exit check detects blocked driver door and spawns player on clear passenger side or safe offset.',
+        actual: 'Character spawns at fixed local offset inside wall mesh and cannot walk free without jumping.',
+      },
     },
     csharp: {
       meta: 'Web Learning · C#',
@@ -261,7 +345,47 @@ export function initProjects() {
       img: './src/assets/images/project_csharp_platform_1797012905472.jpg',
       alt: 'C# Learning Platform code editor and CLI practice preview',
       desc: 'A web-based learning program with interactive lessons and command-line practice.',
-      note: 'Status: In development (local build — not publicly deployed). Structured around guided lessons and interactive CLI exercises for learning C#.',
+      note: 'Repository: github.com/IsmayilOfficial/C-master. Structured around guided lessons and interactive CLI exercises for learning C#.',
+      repoUrl: 'https://github.com/IsmayilOfficial/C-master',
+      repoLabel: 'Open C-master on GitHub',
+      testPlan: {
+        scope: 'Sample functional, negative-input, and UI persistence QA plan covering interactive C# lessons and CLI runner exercises.',
+        cases: [
+          {
+            id: 'TC-CS-01',
+            title: 'Execute valid C# exercise snippet in CLI pane',
+            steps: 'Open Lesson 02 (Loops) -> enter valid Console.WriteLine loop -> click Run Exercise.',
+            expected: 'Standard output prints expected iterations, and lesson progress status marks exercise complete.',
+          },
+          {
+            id: 'TC-CS-02',
+            title: 'Compiler syntax error feedback handling',
+            steps: 'Omit trailing semicolon in C# snippet -> click Run Exercise -> inspect diagnostics area.',
+            expected: 'Clear compiler error line/column message renders in CLI pane without freezing UI or clearing editor code.',
+          },
+          {
+            id: 'TC-CS-03',
+            title: 'Lesson navigation retains unsaved draft state',
+            steps: 'Edit code in Exercise 1 -> switch to Lesson Overview tab -> return to Exercise 1.',
+            expected: 'Draft code and CLI command history remain intact across tab navigation.',
+          },
+        ],
+      },
+      bugReport: {
+        id: 'BUG-CS-009',
+        title: 'CLI output pane fails to clear previous run error banner after successful retry',
+        severity: 'Moderate',
+        priority: 'Medium',
+        environment: 'Local Web Build · Chrome Desktop · Dark Theme',
+        preconditions: 'User is on any interactive C# lesson with CLI practice enabled.',
+        steps: [
+          'Run code containing a syntax error so the CLI error banner displays.',
+          'Fix the syntax error in the editor and click Run Exercise again.',
+          'Observe CLI status header above stdout output.',
+        ],
+        expected: 'Previous compile error banner clears immediately and status updates to "Execution succeeded".',
+        actual: 'Valid stdout prints below, while the stale error banner remains visible above the output pane.',
+      },
     },
     ainews: {
       meta: 'Content Workflow · AI News',
@@ -270,6 +394,44 @@ export function initProjects() {
       alt: 'AI News Video Scripts editorial workflow preview',
       desc: 'Daily AI news research, selection of the top five stories and preparation of 60-second video scripts.',
       note: 'Editorial workflow project covering daily monitoring, signal selection of the top five AI stories, and concise 60-second script structuring.',
+      testPlan: {
+        scope: 'Sample data-validation, deduplication, and timing QA checklist for daily AI news curation and 60-second script output.',
+        cases: [
+          {
+            id: 'TC-AI-01',
+            title: 'Strict top-5 story ranking and source attribution check',
+            steps: 'Ingest daily source feed (25+ items) -> run ranking filter -> inspect selected Top 5 batch.',
+            expected: 'Exactly 5 distinct stories output, each mapped to a verified primary source URL and timestamp.',
+          },
+          {
+            id: 'TC-AI-02',
+            title: 'Duplicate story suppression across wire feeds',
+            steps: 'Feed two syndicated articles covering the same model announcement with varied headlines.',
+            expected: 'Deduplication step keeps the highest-signal primary announcement and drops redundant rewrites.',
+          },
+          {
+            id: 'TC-AI-03',
+            title: '60-second spoken word-count pacing validation',
+            steps: 'Generate final video script for Top 5 batch -> run pacing check at 140–155 WPM target.',
+            expected: 'Script total stays within 135–160 words with clear hook, 5 bullet beats, and closing summary.',
+          },
+        ],
+      },
+      bugReport: {
+        id: 'BUG-AI-006',
+        title: 'Duplicate announcement ranked twice when headline omits vendor prefix',
+        severity: 'Minor',
+        priority: 'Medium',
+        environment: 'Editorial Pipeline Checklist · Daily Batch Review',
+        preconditions: 'Daily feed contains both official blog post and secondary news recap for the same release.',
+        steps: [
+          'Pull daily AI headlines into curation sheet.',
+          'Compare headline similarity when one source omits the company prefix.',
+          'Inspect generated Top 5 selection list.',
+        ],
+        expected: 'Topic-similarity check flags both links as the same event and promotes a 5th distinct story.',
+        actual: 'Both items pass strict title match check, leaving only 4 unique topics in the daily Top 5 batch.',
+      },
     },
   };
 
@@ -279,8 +441,178 @@ export function initProjects() {
   const modalImg = document.getElementById('modal-img');
   const modalDesc = document.getElementById('modal-desc');
   const modalNote = document.getElementById('modal-note');
+  const modalTestPlanScope = document.getElementById('modal-testplan-scope');
+  const modalTestCases = document.getElementById('modal-testcases');
+  const modalBugCard = document.getElementById('modal-bug-card');
+  const modalTabs = Array.from(document.querySelectorAll('[data-modal-tab]'));
+  const modalPanels = {
+    overview: document.getElementById('modal-panel-overview'),
+    testplan: document.getElementById('modal-panel-testplan'),
+    bugreport: document.getElementById('modal-panel-bugreport'),
+  };
+  const copyTestPlanBtn = document.getElementById('modal-copy-testplan');
+  const copyBugBtn = document.getElementById('modal-copy-bug');
+  const modalRepoWrap = document.getElementById('modal-repo-wrap');
+  const modalRepoLink = document.getElementById('modal-repo-link');
   const closeBtn = document.getElementById('modal-close');
   let lastTrigger = null;
+  let activeProjectKey = null;
+
+  const setModalTab = (tabKey) => {
+    modalTabs.forEach((btn) => {
+      const active = btn.getAttribute('data-modal-tab') === tabKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    Object.entries(modalPanels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== tabKey;
+    });
+  };
+
+  const renderQaArtifacts = (data) => {
+    if (modalTestPlanScope) {
+      modalTestPlanScope.textContent = data.testPlan.scope;
+    }
+
+    if (modalTestCases) {
+      modalTestCases.replaceChildren();
+      data.testPlan.cases.forEach((tc) => {
+        const card = document.createElement('article');
+        card.className = 'qa-testcase-item';
+
+        const head = document.createElement('div');
+        head.className = 'qa-testcase-item__head';
+
+        const idEl = document.createElement('span');
+        idEl.className = 'qa-testcase-item__id';
+        idEl.textContent = tc.id;
+
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = tc.title;
+
+        head.append(idEl, titleEl);
+
+        const stepsEl = document.createElement('p');
+        stepsEl.className = 'qa-testcase-item__line';
+        const stepsLabel = document.createElement('strong');
+        stepsLabel.textContent = 'Steps: ';
+        stepsEl.append(stepsLabel, document.createTextNode(tc.steps));
+
+        const expEl = document.createElement('p');
+        expEl.className = 'qa-testcase-item__line';
+        const expLabel = document.createElement('strong');
+        expLabel.textContent = 'Expected: ';
+        expEl.append(expLabel, document.createTextNode(tc.expected));
+
+        card.append(head, stepsEl, expEl);
+        modalTestCases.appendChild(card);
+      });
+    }
+
+    if (modalBugCard) {
+      const bug = data.bugReport;
+      modalBugCard.replaceChildren();
+
+      const header = document.createElement('div');
+      header.className = 'qa-bug-card__head';
+
+      const bugId = document.createElement('span');
+      bugId.className = 'qa-testcase-item__id';
+      bugId.textContent = bug.id;
+
+      const bugTitle = document.createElement('h4');
+      bugTitle.className = 'qa-bug-card__title';
+      bugTitle.textContent = bug.title;
+
+      header.append(bugId, bugTitle);
+
+      const meta = document.createElement('div');
+      meta.className = 'qa-bug-meta';
+      meta.textContent = `Severity: ${bug.severity} · Priority: ${bug.priority} · ${bug.environment}`;
+
+      const preEl = document.createElement('p');
+      preEl.className = 'qa-bug-row';
+      const preLabel = document.createElement('strong');
+      preLabel.textContent = 'Preconditions: ';
+      preEl.append(preLabel, document.createTextNode(bug.preconditions));
+
+      const stepsWrap = document.createElement('div');
+      stepsWrap.className = 'qa-bug-row';
+      const stepsTitle = document.createElement('strong');
+      stepsTitle.textContent = 'Steps to Reproduce:';
+      const ol = document.createElement('ol');
+      ol.className = 'qa-bug-steps';
+      bug.steps.forEach((step) => {
+        const li = document.createElement('li');
+        li.textContent = step;
+        ol.appendChild(li);
+      });
+      stepsWrap.append(stepsTitle, ol);
+
+      const expRow = document.createElement('p');
+      expRow.className = 'qa-bug-row';
+      const expStrong = document.createElement('strong');
+      expStrong.textContent = 'Expected Result: ';
+      expRow.append(expStrong, document.createTextNode(bug.expected));
+
+      const actRow = document.createElement('p');
+      actRow.className = 'qa-bug-row';
+      const actStrong = document.createElement('strong');
+      actStrong.textContent = 'Actual Result: ';
+      actRow.append(actStrong, document.createTextNode(bug.actual));
+
+      modalBugCard.append(header, meta, preEl, stepsWrap, expRow, actRow);
+    }
+  };
+
+  modalTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setModalTab(btn.getAttribute('data-modal-tab') || 'overview');
+    });
+  });
+
+  copyTestPlanBtn?.addEventListener('click', async () => {
+    const data = activeProjectKey ? projectData[activeProjectKey] : null;
+    if (!data) return;
+    const formatted = [
+      `# Sample QA Test Plan — ${data.title}`,
+      `Scope: ${data.testPlan.scope}`,
+      '',
+      ...data.testPlan.cases.map(
+        (tc) => `${tc.id}: ${tc.title}\nSteps: ${tc.steps}\nExpected: ${tc.expected}\n`
+      ),
+    ].join('\n');
+    try {
+      await copyTextToClipboard(formatted);
+      showToast(`Copied ${data.title} sample test plan`);
+    } catch {
+      showToast('Unable to copy test plan');
+    }
+  });
+
+  copyBugBtn?.addEventListener('click', async () => {
+    const data = activeProjectKey ? projectData[activeProjectKey] : null;
+    if (!data) return;
+    const bug = data.bugReport;
+    const formatted = [
+      `${bug.id}: ${bug.title}`,
+      `Severity: ${bug.severity} | Priority: ${bug.priority}`,
+      `Environment: ${bug.environment}`,
+      `Preconditions: ${bug.preconditions}`,
+      '',
+      'Steps to Reproduce:',
+      ...bug.steps.map((s, i) => `${i + 1}. ${s}`),
+      '',
+      `Expected Result: ${bug.expected}`,
+      `Actual Result: ${bug.actual}`,
+    ].join('\n');
+    try {
+      await copyTextToClipboard(formatted);
+      showToast(`Copied ${bug.id} sample bug report`);
+    } catch {
+      showToast('Unable to copy bug report');
+    }
+  });
 
   const closeModal = () => {
     if (!modal || modal.hidden) return;
@@ -294,9 +626,11 @@ export function initProjects() {
   document.querySelectorAll('[data-open-project]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-open-project');
+      const initialTab = btn.getAttribute('data-open-tab') || 'overview';
       const data = key ? projectData[key] : null;
       if (!data || !modal) return;
 
+      activeProjectKey = key;
       lastTrigger = btn;
       if (modalMeta) modalMeta.textContent = data.meta;
       if (modalTitle) modalTitle.textContent = data.title;
@@ -306,6 +640,18 @@ export function initProjects() {
       }
       if (modalDesc) modalDesc.textContent = data.desc;
       if (modalNote) modalNote.textContent = data.note;
+      if (modalRepoWrap && modalRepoLink) {
+        if (data.repoUrl) {
+          modalRepoLink.href = data.repoUrl;
+          modalRepoLink.textContent = data.repoLabel || 'Open on GitHub';
+          modalRepoWrap.hidden = false;
+        } else {
+          modalRepoWrap.hidden = true;
+        }
+      }
+
+      renderQaArtifacts(data);
+      setModalTab(initialTab);
 
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -349,29 +695,65 @@ export function initCssLab(toggleGlobalCursor) {
     showToast(next ? 'CSS Lab audio feedback enabled' : 'CSS Lab audio feedback muted');
   });
 
-  // Filter tabs
+  // Filter tabs + Default top-6 view with Show All 20 toggle
   const filterTabs = Array.from(document.querySelectorAll('[data-lab-filter]'));
   const labCards = Array.from(document.querySelectorAll('[data-lab-category]'));
+  const expandBar = document.getElementById('lab-expand-bar');
+  const countStatus = document.getElementById('lab-count-status');
+  const showAllBtn = document.getElementById('lab-show-all-btn');
+  const DEFAULT_LAB_LIMIT = 6;
+  let activeFilter = 'all';
+  let showAllDemos = false;
+
+  const syncLabVisibility = () => {
+    if (activeFilter === 'all') {
+      labCards.forEach((card, idx) => {
+        card.classList.toggle('is-hidden', !showAllDemos && idx >= DEFAULT_LAB_LIMIT);
+      });
+      if (expandBar) expandBar.hidden = false;
+      if (countStatus) {
+        countStatus.textContent = showAllDemos
+          ? `Showing all ${labCards.length} CSS demos`
+          : `Showing ${Math.min(DEFAULT_LAB_LIMIT, labCards.length)} of ${labCards.length} CSS demos`;
+      }
+      if (showAllBtn) {
+        showAllBtn.textContent = showAllDemos
+          ? `Show Fewer (${DEFAULT_LAB_LIMIT})`
+          : `Show All ${labCards.length} Demos`;
+        showAllBtn.setAttribute('aria-expanded', String(showAllDemos));
+      }
+    } else {
+      labCards.forEach((card) => {
+        const cat = card.getAttribute('data-lab-category');
+        card.classList.toggle('is-hidden', cat !== activeFilter);
+      });
+      if (expandBar) expandBar.hidden = true;
+    }
+  };
+
+  syncLabVisibility();
+
+  showAllBtn?.addEventListener('click', () => {
+    labAudio.playClick();
+    showAllDemos = !showAllDemos;
+    syncLabVisibility();
+  });
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       labAudio.playClick();
-      const filter = tab.getAttribute('data-lab-filter');
+      activeFilter = tab.getAttribute('data-lab-filter') || 'all';
       filterTabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-
-      labCards.forEach((card) => {
-        const cat = card.getAttribute('data-lab-category');
-        card.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
-      });
+      syncLabVisibility();
     });
   });
 
-  // Subtle hover hum and control click cues on Lab cards
-  labCards.forEach((card) => {
+  // Subtle hover hum, control click cues, plus Copy CSS + collapsible code drawers
+  labCards.forEach((card, index) => {
     card.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
         labAudio.playHoverHum();
@@ -385,6 +767,72 @@ export function initCssLab(toggleGlobalCursor) {
         labAudio.playReplayChime();
       } else {
         labAudio.playClick();
+      }
+    });
+
+    const foot = card.querySelector('.lab-card__foot');
+    const codeTag = foot?.querySelector('.lab-class-code');
+    const selectorKey = codeTag?.textContent?.trim() || '';
+    const snippet = LAB_CSS_SNIPPETS[selectorKey];
+    if (!foot || !snippet) return;
+
+    const existingBtn = foot.querySelector('button');
+    const actionsWrap = document.createElement('div');
+    actionsWrap.className = 'lab-card__actions';
+    if (existingBtn) {
+      actionsWrap.appendChild(existingBtn);
+    }
+
+    const drawerId = `lab-code-drawer-${index + 1}`;
+
+    const codeToggleBtn = document.createElement('button');
+    codeToggleBtn.type = 'button';
+    codeToggleBtn.className = 'btn btn--ghost btn--sm';
+    codeToggleBtn.textContent = 'CSS';
+    codeToggleBtn.setAttribute('aria-expanded', 'false');
+    codeToggleBtn.setAttribute('aria-controls', drawerId);
+
+    const copyCssBtn = document.createElement('button');
+    copyCssBtn.type = 'button';
+    copyCssBtn.className = 'btn btn--ghost btn--sm';
+    copyCssBtn.textContent = 'Copy';
+
+    actionsWrap.append(codeToggleBtn, copyCssBtn);
+    foot.appendChild(actionsWrap);
+
+    const drawer = document.createElement('div');
+    drawer.className = 'lab-code-drawer';
+    drawer.id = drawerId;
+    drawer.hidden = true;
+
+    const pre = document.createElement('pre');
+    pre.className = 'lab-code-pre';
+    const codeEl = document.createElement('code');
+    codeEl.textContent = snippet;
+    pre.appendChild(codeEl);
+    drawer.appendChild(pre);
+    card.appendChild(drawer);
+
+    codeToggleBtn.addEventListener('click', () => {
+      const willOpen = drawer.hidden;
+      drawer.hidden = !willOpen;
+      codeToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      codeToggleBtn.textContent = willOpen ? 'Hide CSS' : 'CSS';
+      card.classList.toggle('is-drawer-open', willOpen);
+    });
+
+    let copyTimer = null;
+    copyCssBtn.addEventListener('click', async () => {
+      try {
+        await copyTextToClipboard(snippet);
+        copyCssBtn.textContent = 'Copied';
+        if (copyTimer) window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          copyCssBtn.textContent = 'Copy';
+        }, 1600);
+        showToast(`Copied ${selectorKey} CSS`);
+      } catch {
+        showToast('Unable to copy CSS snippet');
       }
     });
   });
@@ -530,18 +978,7 @@ export function initContactActions() {
   copyBtn?.addEventListener('click', async () => {
     const email = copyBtn.getAttribute('data-copy-text') || 'tahmazov.ismayil@gmail.com';
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const tmp = document.createElement('textarea');
-        tmp.value = email;
-        tmp.style.position = 'fixed';
-        tmp.style.opacity = '0';
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        tmp.remove();
-      }
+      await copyTextToClipboard(email);
       burstSuccessParticles(copyBtn);
       copyBtn.textContent = 'Copied!';
       if (copyResetTimer) window.clearTimeout(copyResetTimer);
