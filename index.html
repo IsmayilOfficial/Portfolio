@@ -559,9 +559,12 @@
             <div class="qa-generator-panel__header">
               <div>
                 <h3 class="qa-chart-panel__title" id="qa-api-heading">Postman-Style API Request &amp; Schema Validator</h3>
-                <p class="qa-chart-panel__subtitle">Execute live requests against local Express QA endpoints, toggle simulated backend regressions, and inspect automated schema assertions.</p>
+                <p class="qa-chart-panel__subtitle">Test live Express mock endpoints covering schema validation, edge-case HTTP errors, flaky retries, and AbortController timeout simulations.</p>
               </div>
-              <button type="button" class="btn btn--primary btn--sm" id="api-send-btn">Send Request</button>
+              <div class="qa-gen-code__actions">
+                <button type="button" class="btn btn--ghost btn--sm" id="api-reset-flaky-btn" hidden>Reset Retry</button>
+                <button type="button" class="btn btn--primary btn--sm" id="api-send-btn">Send Request</button>
+              </div>
             </div>
 
             <div class="qa-gen-controls">
@@ -569,10 +572,27 @@
                 <div class="qa-gen-field qa-gen-field--wide">
                   <label for="api-preset-select">QA Test Request Preset</label>
                   <select id="api-preset-select">
-                    <option value="profile_ok">GET Profile Schema (200 OK)</option>
-                    <option value="order_valid">POST Valid Order (201 Created)</option>
-                    <option value="order_invalid">POST Invalid Payload (Negative QA Test · 422)</option>
-                    <option value="auth_401">GET Protected Endpoint (401 Unauthorized)</option>
+                    <optgroup label="Core Contract Tests">
+                      <option value="profile_ok">GET Profile Schema (200 OK)</option>
+                      <option value="order_valid">POST Valid Order (201 Created)</option>
+                      <option value="order_invalid">POST Invalid Payload (Negative QA Test · 422)</option>
+                      <option value="auth_401">GET Protected Endpoint (401 Unauthorized)</option>
+                      <option value="suite_index">GET Mock Suite Endpoint Catalog (200 OK)</option>
+                    </optgroup>
+                    <optgroup label="Edge-Case Errors &amp; Resilience">
+                      <option value="edge_rate_limit">GET Rate Limit Exceeded (429 + Retry-After)</option>
+                      <option value="edge_502">GET Upstream Gateway Error (502 Bad Gateway)</option>
+                      <option value="edge_flaky">GET Flaky Service (503 -&gt; 503 -&gt; 200 Retry)</option>
+                      <option value="edge_conflict">POST Duplicate Resource (409 Conflict)</option>
+                      <option value="edge_malformed_json">GET Malformed JSON Response (Parse Error)</option>
+                      <option value="edge_wrong_ct">GET Wrong Content-Type (text/plain vs JSON)</option>
+                      <option value="edge_empty_200">GET Empty 200 Body (Null-Safety Check)</option>
+                    </optgroup>
+                    <optgroup label="Timeout &amp; Latency Simulations">
+                      <option value="timeout_slow">GET Slow Response (1200ms Delay · SLA Check)</option>
+                      <option value="timeout_abort">GET Client Timeout Abort (2500ms vs 800ms Limit)</option>
+                      <option value="timeout_504">GET Gateway Timeout (504 after 1000ms)</option>
+                    </optgroup>
                   </select>
                 </div>
                 <div class="qa-gen-field qa-gen-field--wide">
@@ -584,11 +604,24 @@
                 </div>
               </div>
 
-              <div class="qa-api-options-row" id="api-defect-wrap">
-                <label class="qa-check">
-                  <input type="checkbox" id="api-simulate-defect">
-                  <span>Simulate Backend Regression (returns malformed type or skips validation)</span>
-                </label>
+              <div class="qa-api-options-row">
+                <div class="qa-api-timing-group">
+                  <label class="qa-api-num-field" for="api-delay-ms">
+                    <span>Server Delay (ms)</span>
+                    <input type="number" id="api-delay-ms" min="0" max="8000" step="100" value="0">
+                  </label>
+                  <label class="qa-api-num-field" for="api-timeout-ms">
+                    <span>Client Timeout (ms)</span>
+                    <input type="number" id="api-timeout-ms" min="200" max="10000" step="100" value="3000">
+                  </label>
+                </div>
+
+                <div id="api-defect-wrap">
+                  <label class="qa-check">
+                    <input type="checkbox" id="api-simulate-defect">
+                    <span>Simulate Backend Regression</span>
+                  </label>
+                </div>
               </div>
 
               <div class="qa-api-body-field" id="api-body-wrap" hidden>
@@ -614,6 +647,7 @@
                   </div>
                   <button type="button" class="btn btn--ghost btn--sm" id="api-copy-pm-btn">Copy Postman Script</button>
                 </div>
+                <div class="qa-api-headers-bar" id="api-response-headers"></div>
                 <pre class="qa-gen-pre"><code id="api-response-json"></code></pre>
               </div>
             </div>
