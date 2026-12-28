@@ -310,7 +310,7 @@
         <header class="section-header reveal">
           <span class="section-kicker">Skills &amp; QA Lab</span>
           <h2 class="section-title" id="skills-heading">Core Testing, Automation, Development &amp; IT Capabilities</h2>
-          <p class="section-lead">Switch between the searchable Skill Matrix, QA Metrics Chart, Pytest Generator, and live Postman-style API Validator.</p>
+          <p class="section-lead">Switch between the searchable Skill Matrix, QA Metrics Chart, Pytest Generator, API Validator, and IT Diagnostics Lab.</p>
         </header>
 
         <div class="skills-mode-bar reveal" role="tablist" aria-label="Skills and QA Lab views">
@@ -357,6 +357,17 @@
             data-qa-tab="api"
           >
             API Validator
+          </button>
+          <button
+            type="button"
+            class="skills-mode-tab"
+            role="tab"
+            id="qa-tab-btn-itlab"
+            aria-selected="false"
+            aria-controls="qa-panel-itlab"
+            data-qa-tab="itlab"
+          >
+            IT Diagnostics
           </button>
         </div>
 
@@ -563,6 +574,7 @@
               </div>
               <div class="qa-gen-code__actions">
                 <button type="button" class="btn btn--ghost btn--sm" id="api-reset-flaky-btn" hidden>Reset Retry</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="api-run-all-btn">Run All Tests</button>
                 <button type="button" class="btn btn--primary btn--sm" id="api-send-btn">Send Request</button>
               </div>
             </div>
@@ -649,6 +661,69 @@
                 </div>
                 <div class="qa-api-headers-bar" id="api-response-headers"></div>
                 <pre class="qa-gen-pre"><code id="api-response-json"></code></pre>
+              </div>
+            </div>
+
+            <!-- Batch Run All Suite Report -->
+            <div class="qa-suite-report" id="api-suite-report" hidden>
+              <div class="qa-suite-report__head">
+                <div>
+                  <h4 class="qa-gen-subhead" style="margin-bottom:0.2rem;">Batch Test Suite Report</h4>
+                  <p class="qa-suite-summary tabular-nums" id="api-suite-summary" aria-live="polite"></p>
+                  <p class="qa-suite-note">Includes intentional SLA, malformed JSON, wrong Content-Type, empty body, and client-abort presets to demonstrate pass/fail defect reporting. Click any row to inspect details above.</p>
+                </div>
+                <div class="qa-gen-code__actions">
+                  <button type="button" class="btn btn--ghost btn--sm" id="api-suite-clear-btn">Clear</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="api-suite-export-btn">Export JSON</button>
+                </div>
+              </div>
+              <div class="qa-suite-list" id="api-suite-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive IT Troubleshooting & Diagnostics Lab -->
+        <div class="qa-workbench-panel" id="qa-panel-itlab" role="tabpanel" aria-labelledby="qa-tab-btn-itlab" hidden>
+          <div class="qa-generator-panel" id="it-troubleshoot-lab" aria-labelledby="it-lab-heading">
+            <div class="qa-generator-panel__header">
+              <div>
+                <h3 class="qa-chart-panel__title" id="it-lab-heading">IT Troubleshooting &amp; Diagnostics Lab</h3>
+                <p class="qa-chart-panel__subtitle">Inspect simulated support tickets based on real enterprise IT operations (DNS, DHCP, Active Directory, VPN, 1C 8.3, and Wi-Fi).</p>
+              </div>
+              <span class="it-progress-badge tabular-nums" id="it-progress-text" aria-live="polite">0 / 6 Tickets Resolved</span>
+            </div>
+
+            <div class="it-lab-layout">
+              <div class="it-ticket-list" id="it-ticket-list" role="group" aria-label="Support incident tickets"></div>
+
+              <div class="it-ticket-detail">
+                <div class="it-ticket-detail__head">
+                  <div>
+                    <div class="it-ticket-meta" id="it-ticket-meta"></div>
+                    <h4 class="it-ticket-title" id="it-ticket-title"></h4>
+                  </div>
+                  <button type="button" class="btn btn--ghost btn--sm" id="it-copy-note-btn">Copy Resolution</button>
+                </div>
+                <p class="it-ticket-summary" id="it-ticket-summary"></p>
+
+                <div class="it-commands-section">
+                  <span class="it-section-label">Run Diagnostic Commands</span>
+                  <div class="it-commands-wrap" id="it-commands-wrap"></div>
+                </div>
+
+                <div class="qa-gen-code">
+                  <div class="qa-gen-code__bar">
+                    <code class="lab-class-code">diagnostics-console</code>
+                    <button type="button" class="btn btn--ghost btn--sm" id="it-clear-console-btn">Clear Console</button>
+                  </div>
+                  <pre class="qa-gen-pre it-console-pre"><code id="it-console-output"></code></pre>
+                </div>
+
+                <div class="it-diag-box">
+                  <p class="it-diag-question" id="it-diag-question"></p>
+                  <div class="it-diag-options" id="it-diag-options"></div>
+                  <p class="it-diag-feedback" id="it-diag-feedback" aria-live="polite"></p>
+                </div>
               </div>
             </div>
           </div>

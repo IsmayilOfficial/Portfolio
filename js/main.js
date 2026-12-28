@@ -23,6 +23,7 @@ import {
 
 import { initTestScenarioGenerator } from './qa-generator.js';
 import { initApiValidator } from './qa-api-lab.js';
+import { initItTroubleshootLab } from './it-troubleshoot-lab.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
@@ -40,4 +41,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactActions();
   initTestScenarioGenerator();
   initApiValidator();
+  initItTroubleshootLab();
 });

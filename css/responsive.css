@@ -37,8 +37,17 @@
   .skills-grid,
   .lab-grid,
   .education-grid,
-  .qa-gen-workspace {
+  .qa-gen-workspace,
+  .it-lab-layout {
     grid-template-columns: 1fr;
+  }
+
+  .qa-suite-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .qa-suite-row__meta {
+    grid-column: 1 / -1;
   }
 
   .skills-search {

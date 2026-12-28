@@ -669,6 +669,24 @@ function formatKeyHeaders(headers) {
   return entries.join(' · ');
 }
 
+const BATCH_SUITE_KEYS = [
+  'profile_ok',
+  'order_valid',
+  'order_invalid',
+  'auth_401',
+  'edge_rate_limit',
+  'edge_502',
+  'edge_flaky',
+  'edge_conflict',
+  'edge_malformed_json',
+  'edge_wrong_ct',
+  'edge_empty_200',
+  'timeout_slow',
+  'timeout_abort',
+  'timeout_504',
+  'suite_index',
+];
+
 export function initApiValidator() {
   const root = document.getElementById('qa-api-validator');
   if (!root) return;
@@ -683,6 +701,7 @@ export function initApiValidator() {
   const bodyWrap = document.getElementById('api-body-wrap');
   const bodyTextarea = document.getElementById('api-request-body');
   const sendBtn = document.getElementById('api-send-btn');
+  const runAllBtn = document.getElementById('api-run-all-btn');
   const resetFlakyBtn = document.getElementById('api-reset-flaky-btn');
   const copyPmBtn = document.getElementById('api-copy-pm-btn');
   const statusPill = document.getElementById('api-response-status');
@@ -692,9 +711,18 @@ export function initApiValidator() {
   const assertionsListEl = document.getElementById('api-assertions-list');
   const responseJsonEl = document.getElementById('api-response-json');
 
+  // Batch suite report elements
+  const suiteReportPanel = document.getElementById('api-suite-report');
+  const suiteSummaryEl = document.getElementById('api-suite-summary');
+  const suiteListEl = document.getElementById('api-suite-list');
+  const suiteExportBtn = document.getElementById('api-suite-export-btn');
+  const suiteClearBtn = document.getElementById('api-suite-clear-btn');
+
   let activePresetKey = 'profile_ok';
   let activeController = null;
   let abortedByUser = false;
+  let batchRunning = false;
+  let lastBatchReport = null;
 
   const getDelayMs = () => clampNumber(delayInput?.value, 0, 8000, 0);
   const getTimeoutMs = () => clampNumber(timeoutInput?.value, 200, 10000, 3000);
@@ -778,61 +806,37 @@ export function initApiValidator() {
     sendBtn.classList.toggle('btn--primary', !running);
   };
 
-  const runRequest = async (opts = {}) => {
-    if (activeController) {
-      abortedByUser = true;
-      activeController.abort();
-      return;
-    }
-
-    const preset = API_PRESETS[activePresetKey] || API_PRESETS.profile_ok;
-    const delayMs = getDelayMs();
-    const timeoutMs = getTimeoutMs();
+  const executeSingleCheck = async (preset, cfg) => {
     const targetUrl = buildTargetUrl(preset, {
-      simulateDefect: Boolean(defectCheckbox?.checked),
-      delayMs,
-      resetFlaky: Boolean(opts.resetFlaky),
+      simulateDefect: Boolean(cfg.simulateDefect),
+      delayMs: cfg.delayMs,
+      resetFlaky: Boolean(cfg.resetFlaky),
     });
 
-    if (urlDisplay) urlDisplay.textContent = targetUrl;
-
     const controller = new AbortController();
-    activeController = controller;
-    abortedByUser = false;
+    if (cfg.attachGlobalController) {
+      activeController = controller;
+      abortedByUser = false;
+    }
 
-    const options = {
+    const fetchOpts = {
       method: preset.method,
       headers: { Accept: 'application/json' },
       signal: controller.signal,
     };
 
-    if (preset.hasBody && bodyTextarea) {
-      try {
-        JSON.parse(bodyTextarea.value);
-      } catch {
-        activeController = null;
-        showToast('Invalid JSON in request body');
-        return;
-      }
-      options.headers['Content-Type'] = 'application/json';
-      options.body = bodyTextarea.value;
+    if (preset.hasBody) {
+      fetchOpts.headers['Content-Type'] = 'application/json';
+      fetchOpts.body = cfg.body;
     }
-
-    setInFlightUI(true);
-    if (statusPill) {
-      statusPill.textContent = 'Sending...';
-      statusPill.className = 'qa-api-status';
-    }
-    if (latencyEl) latencyEl.textContent = `timeout ${timeoutMs}ms`;
-    if (headersBarEl) headersBarEl.textContent = '';
 
     const start = performance.now();
     const timeoutTimer = window.setTimeout(() => {
       controller.abort();
-    }, timeoutMs);
+    }, cfg.timeoutMs);
 
     try {
-      const res = await fetch(targetUrl, options);
+      const res = await fetch(targetUrl, fetchOpts);
       const elapsedMs = performance.now() - start;
       const rawText = await res.text();
       let parsed = null;
@@ -848,24 +852,6 @@ export function initApiValidator() {
         }
       } else {
         parseError = 'Empty response body';
-      }
-
-      if (statusPill) {
-        statusPill.textContent = `HTTP ${res.status}`;
-        statusPill.className = `qa-api-status ${res.status < 400 ? 'is-ok' : 'is-err'}`;
-      }
-      if (latencyEl) {
-        latencyEl.textContent = `${elapsedMs.toFixed(1)} ms`;
-      }
-      if (headersBarEl) {
-        headersBarEl.textContent = formatKeyHeaders(res.headers);
-      }
-      if (responseJsonEl) {
-        if (jsonValid) {
-          responseJsonEl.textContent = JSON.stringify(parsed, null, 2);
-        } else {
-          responseJsonEl.textContent = rawText || '(empty response body)';
-        }
       }
 
       const contentType = res.headers.get('content-type') || '';
@@ -887,65 +873,268 @@ export function initApiValidator() {
         });
       }
 
-      renderAssertions(checks);
+      const passedChecks = checks.filter((c) => c.passed).length;
+      return {
+        key: preset.id,
+        label: preset.label,
+        method: preset.method,
+        url: targetUrl,
+        statusLabel: `HTTP ${res.status}`,
+        httpOk: res.status < 400,
+        elapsedMs,
+        headersText: formatKeyHeaders(res.headers),
+        bodyDisplay: jsonValid ? JSON.stringify(parsed, null, 2) : rawText || '(empty response body)',
+        checks,
+        passedChecks,
+        totalChecks: checks.length,
+        passed: passedChecks === checks.length,
+        aborted: false,
+      };
     } catch (err) {
       const elapsedMs = performance.now() - start;
-      const isAbort = err && err.name === 'AbortError';
-
-      if (statusPill) {
-        statusPill.textContent = isAbort
-          ? abortedByUser
-            ? 'ABORTED'
-            : 'TIMEOUT'
-          : 'Network Error';
-        statusPill.className = 'qa-api-status is-err';
-      }
-      if (latencyEl) {
-        latencyEl.textContent = `${elapsedMs.toFixed(0)} ms`;
-      }
-      if (headersBarEl) {
-        headersBarEl.textContent = isAbort
-          ? `Client AbortController triggered after ${elapsedMs.toFixed(0)} ms (limit: ${timeoutMs} ms)`
-          : '';
-      }
-      if (responseJsonEl) {
-        responseJsonEl.textContent = isAbort
-          ? JSON.stringify(
-              {
-                clientError: abortedByUser ? 'Request aborted by user' : 'Client Timeout Exceeded',
-                timeoutLimitMs: timeoutMs,
-                simulatedServerDelayMs: delayMs,
-                elapsedMs: Math.round(elapsedMs),
-                endpoint: targetUrl,
-              },
-              null,
-              2
-            )
-          : String(err);
-      }
-
-      renderAssertions([
+      const isAbort = Boolean(err && err.name === 'AbortError');
+      const userCancelled = cfg.attachGlobalController && abortedByUser;
+      const checks = [
         {
-          name: abortedByUser
+          name: userCancelled
             ? 'Request cancelled cleanly by user'
-            : `Request completed within ${timeoutMs}ms client timeout`,
+            : `Request completed within ${cfg.timeoutMs}ms client timeout`,
           passed: false,
-          detail: abortedByUser
+          detail: userCancelled
             ? `Aborted after ${elapsedMs.toFixed(0)} ms`
-            : `Timed out after ${elapsedMs.toFixed(0)} ms (server delay was ${delayMs} ms)`,
+            : `Timed out after ${elapsedMs.toFixed(0)} ms (server delay was ${cfg.delayMs} ms)`,
         },
         {
           name: 'AbortController cleanup prevents hanging UI state',
           passed: true,
           detail: 'Client socket aborted and server timer cleared cleanly',
         },
-      ]);
+      ];
+      return {
+        key: preset.id,
+        label: preset.label,
+        method: preset.method,
+        url: targetUrl,
+        statusLabel: isAbort ? (userCancelled ? 'ABORTED' : 'TIMEOUT') : 'ERR',
+        httpOk: false,
+        elapsedMs,
+        headersText: isAbort
+          ? `Client AbortController triggered after ${elapsedMs.toFixed(0)} ms (limit: ${cfg.timeoutMs} ms)`
+          : '',
+        bodyDisplay: isAbort
+          ? JSON.stringify(
+              {
+                clientError: userCancelled ? 'Request aborted by user' : 'Client Timeout Exceeded',
+                timeoutLimitMs: cfg.timeoutMs,
+                simulatedServerDelayMs: cfg.delayMs,
+                elapsedMs: Math.round(elapsedMs),
+                endpoint: targetUrl,
+              },
+              null,
+              2
+            )
+          : String(err),
+        checks,
+        passedChecks: checks.filter((c) => c.passed).length,
+        totalChecks: checks.length,
+        passed: false,
+        aborted: isAbort,
+      };
     } finally {
       window.clearTimeout(timeoutTimer);
-      activeController = null;
-      abortedByUser = false;
-      setInFlightUI(false);
+      if (cfg.attachGlobalController) {
+        activeController = null;
+        abortedByUser = false;
+      }
     }
+  };
+
+  const applySingleResultToUI = (result) => {
+    if (statusPill) {
+      statusPill.textContent = result.statusLabel;
+      statusPill.className = `qa-api-status ${result.httpOk ? 'is-ok' : 'is-err'}`;
+    }
+    if (latencyEl) {
+      latencyEl.textContent = `${result.elapsedMs.toFixed(result.aborted ? 0 : 1)} ms`;
+    }
+    if (headersBarEl) {
+      headersBarEl.textContent = result.headersText;
+    }
+    if (responseJsonEl) {
+      responseJsonEl.textContent = result.bodyDisplay;
+    }
+    renderAssertions(result.checks);
+  };
+
+  const runRequest = async (opts = {}) => {
+    if (activeController) {
+      abortedByUser = true;
+      activeController.abort();
+      return;
+    }
+
+    const preset = API_PRESETS[activePresetKey] || API_PRESETS.profile_ok;
+    const delayMs = getDelayMs();
+    const timeoutMs = getTimeoutMs();
+
+    let bodyStr = preset.defaultBody;
+    if (preset.hasBody && bodyTextarea) {
+      try {
+        JSON.parse(bodyTextarea.value);
+        bodyStr = bodyTextarea.value;
+      } catch {
+        showToast('Invalid JSON in request body');
+        return;
+      }
+    }
+
+    const previewUrl = buildTargetUrl(preset, {
+      simulateDefect: Boolean(defectCheckbox?.checked),
+      delayMs,
+      resetFlaky: Boolean(opts.resetFlaky),
+    });
+    if (urlDisplay) urlDisplay.textContent = previewUrl;
+
+    setInFlightUI(true);
+    if (statusPill) {
+      statusPill.textContent = 'Sending...';
+      statusPill.className = 'qa-api-status';
+    }
+    if (latencyEl) latencyEl.textContent = `timeout ${timeoutMs}ms`;
+    if (headersBarEl) headersBarEl.textContent = '';
+
+    const result = await executeSingleCheck(preset, {
+      simulateDefect: Boolean(defectCheckbox?.checked),
+      delayMs,
+      timeoutMs,
+      resetFlaky: Boolean(opts.resetFlaky),
+      body: bodyStr,
+      attachGlobalController: true,
+    });
+
+    applySingleResultToUI(result);
+    setInFlightUI(false);
+  };
+
+  const renderBatchReport = (results, totalDurationMs, inProgressCount = null) => {
+    if (!suiteReportPanel || !suiteSummaryEl || !suiteListEl) return;
+    suiteReportPanel.hidden = false;
+
+    const passed = results.filter((r) => r.passed).length;
+    const failed = results.length - passed;
+    const avgLatency =
+      results.length > 0
+        ? results.reduce((sum, r) => sum + r.elapsedMs, 0) / results.length
+        : 0;
+
+    if (inProgressCount !== null) {
+      suiteSummaryEl.textContent = `Running ${results.length}/${inProgressCount} · ${passed} Passed · ${failed} Failed`;
+      suiteSummaryEl.className = 'qa-suite-summary';
+    } else {
+      suiteSummaryEl.textContent = `${results.length} Tests · ${passed} Passed · ${failed} Failed · Avg ${avgLatency.toFixed(0)}ms · Total ${(totalDurationMs / 1000).toFixed(2)}s`;
+      suiteSummaryEl.className = `qa-suite-summary ${failed === 0 ? 'is-pass' : 'is-mixed'}`;
+    }
+
+    suiteListEl.replaceChildren();
+    results.forEach((res) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `qa-suite-row ${res.passed ? 'is-pass' : 'is-fail'}`;
+      btn.title = 'Click to load and inspect this endpoint above';
+
+      const methodEl = document.createElement('span');
+      methodEl.className = 'qa-api-method';
+      methodEl.textContent = res.method;
+
+      const labelEl = document.createElement('span');
+      labelEl.className = 'qa-suite-row__label';
+      labelEl.textContent = res.label;
+
+      const metaEl = document.createElement('span');
+      metaEl.className = 'qa-suite-row__meta tabular-nums';
+      metaEl.textContent = `${res.statusLabel} · ${res.elapsedMs.toFixed(0)}ms · ${res.passedChecks}/${res.totalChecks}`;
+
+      const tagEl = document.createElement('span');
+      tagEl.className = 'qa-api-assert-tag';
+      tagEl.textContent = res.passed ? 'PASS' : 'FAIL';
+
+      btn.append(methodEl, labelEl, metaEl, tagEl);
+      btn.addEventListener('click', () => {
+        activePresetKey = res.key;
+        if (presetSelect) presetSelect.value = res.key;
+        syncPresetUI();
+        applySingleResultToUI(res);
+      });
+      suiteListEl.appendChild(btn);
+    });
+  };
+
+  const runBatchSuite = async () => {
+    if (batchRunning) return;
+    if (activeController) {
+      abortedByUser = true;
+      activeController.abort();
+    }
+
+    batchRunning = true;
+    if (runAllBtn) {
+      runAllBtn.disabled = true;
+      runAllBtn.textContent = 'Running Suite...';
+    }
+    if (sendBtn) sendBtn.disabled = true;
+
+    const results = [];
+    const suiteStart = performance.now();
+
+    for (const key of BATCH_SUITE_KEYS) {
+      const preset = API_PRESETS[key];
+      if (!preset) continue;
+      // Use preset's own default timing & reset flaky state for deterministic reporting
+      const res = await executeSingleCheck(preset, {
+        simulateDefect: false,
+        delayMs: preset.defaultDelayMs ?? 0,
+        timeoutMs: preset.defaultTimeoutMs ?? 3000,
+        resetFlaky: Boolean(preset.isFlaky),
+        body: preset.defaultBody,
+        attachGlobalController: false,
+      });
+      results.push(res);
+      renderBatchReport(results, performance.now() - suiteStart, BATCH_SUITE_KEYS.length);
+    }
+
+    const totalMs = performance.now() - suiteStart;
+    renderBatchReport(results, totalMs, null);
+
+    lastBatchReport = {
+      generatedAt: new Date().toISOString(),
+      suite: 'Portfolio QA API Sandbox Collection',
+      totalTests: results.length,
+      passedTests: results.filter((r) => r.passed).length,
+      failedTests: results.filter((r) => !r.passed).length,
+      totalDurationMs: Math.round(totalMs),
+      results: results.map((r) => ({
+        key: r.key,
+        method: r.method,
+        url: r.url,
+        label: r.label,
+        status: r.statusLabel,
+        latencyMs: Math.round(r.elapsedMs),
+        assertionsPassed: r.passedChecks,
+        assertionsTotal: r.totalChecks,
+        passed: r.passed,
+      })),
+    };
+
+    batchRunning = false;
+    if (runAllBtn) {
+      runAllBtn.disabled = false;
+      runAllBtn.textContent = 'Run All Tests';
+    }
+    if (sendBtn) sendBtn.disabled = false;
+
+    showToast(
+      `Suite complete: ${lastBatchReport.passedTests} passed, ${lastBatchReport.failedTests} failed`
+    );
   };
 
   presetSelect?.addEventListener('change', () => {
@@ -960,13 +1149,39 @@ export function initApiValidator() {
 
   defectCheckbox?.addEventListener('change', () => {
     updateUrlPreview();
-    if (!activeController) runRequest();
+    if (!activeController && !batchRunning) runRequest();
   });
 
   delayInput?.addEventListener('change', updateUrlPreview);
   timeoutInput?.addEventListener('change', updateUrlPreview);
 
   sendBtn?.addEventListener('click', () => runRequest());
+  runAllBtn?.addEventListener('click', runBatchSuite);
+
+  suiteExportBtn?.addEventListener('click', () => {
+    if (!lastBatchReport) {
+      showToast('Run the test suite first to export a report');
+      return;
+    }
+    const blob = new Blob([JSON.stringify(lastBatchReport, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'qa-api-suite-report.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded qa-api-suite-report.json');
+  });
+
+  suiteClearBtn?.addEventListener('click', () => {
+    lastBatchReport = null;
+    if (suiteReportPanel) suiteReportPanel.hidden = true;
+    if (suiteListEl) suiteListEl.replaceChildren();
+  });
 
   resetFlakyBtn?.addEventListener('click', () => {
     if (activeController) {

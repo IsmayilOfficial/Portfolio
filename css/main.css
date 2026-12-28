@@ -1441,6 +1441,314 @@ body.has-custom-cursor.is-cursor-hover .custom-cursor {
   color: var(--text-muted);
 }
 
+/* Batch Run All Suite Report */
+.qa-suite-report {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.qa-suite-report__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.qa-suite-summary {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qa-suite-summary.is-pass {
+  color: #10b981;
+}
+
+.qa-suite-summary.is-mixed {
+  color: var(--accent-highlight);
+}
+
+.qa-suite-note {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.qa-suite-list {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.qa-suite-row {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.qa-suite-row:hover {
+  border-color: var(--accent-highlight);
+  background: var(--bg-elevated);
+}
+
+.qa-suite-row.is-fail {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.qa-suite-row__label {
+  color: var(--text-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qa-suite-row__meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.qa-suite-row.is-pass .qa-api-assert-tag {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.qa-suite-row.is-fail .qa-api-assert-tag {
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+/* Interactive IT Troubleshooting & Diagnostics Lab */
+.it-progress-badge {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-highlight);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  white-space: nowrap;
+}
+
+.it-lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.it-ticket-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.it-ticket-item {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-primary);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.it-ticket-item:hover {
+  border-color: var(--border-strong);
+}
+
+.it-ticket-item.is-active {
+  border-color: var(--accent-highlight);
+  background: var(--accent-highlight-soft);
+}
+
+.it-ticket-item.is-resolved {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.it-ticket-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.it-ticket-item__id {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-highlight);
+}
+
+.it-ticket-item__state {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.it-ticket-item__state.is-done {
+  color: #10b981;
+}
+
+.it-ticket-item__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.it-ticket-item__cat {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.it-ticket-detail {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.it-ticket-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.it-ticket-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-highlight);
+  margin-bottom: 0.25rem;
+}
+
+.it-ticket-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.it-ticket-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.it-commands-section {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.it-section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.it-commands-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.it-cmd-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.it-console-pre {
+  min-height: 120px;
+  max-height: 220px;
+}
+
+.it-diag-box {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.it-diag-question {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.it-diag-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.it-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.it-option-btn:hover {
+  border-color: var(--accent-highlight);
+  color: var(--text-primary);
+}
+
+.it-option-btn.is-correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--text-primary);
+}
+
+.it-option-btn.is-wrong {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--text-primary);
+}
+
+.it-diag-feedback {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  min-height: 1.2rem;
+}
+
+.it-diag-feedback.is-pass {
+  color: #10b981;
+}
+
+.it-diag-feedback.is-fail {
+  color: #f43f5e;
+}
+
 /* ==========================================================================
    Experience Timeline
    ========================================================================== */

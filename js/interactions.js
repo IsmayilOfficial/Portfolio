@@ -117,6 +117,7 @@ export function initSkillsTabs() {
     chart: document.getElementById('qa-panel-chart'),
     generator: document.getElementById('qa-panel-generator'),
     api: document.getElementById('qa-panel-api'),
+    itlab: document.getElementById('qa-panel-itlab'),
   };
   if (!modeTabs.length) return;
 
