@@ -687,6 +687,187 @@ const BATCH_SUITE_KEYS = [
   'suite_index',
 ];
 
+const POSTMAN_COLLECTION_FOLDERS = [
+  {
+    name: 'Core Contract Tests',
+    keys: ['profile_ok', 'order_valid', 'order_invalid', 'auth_401', 'suite_index'],
+  },
+  {
+    name: 'Edge-Case Errors & Resilience',
+    keys: [
+      'edge_rate_limit',
+      'edge_502',
+      'edge_flaky',
+      'edge_conflict',
+      'edge_malformed_json',
+      'edge_wrong_ct',
+      'edge_empty_200',
+    ],
+  },
+  {
+    name: 'Timeout & Latency Simulations',
+    keys: ['timeout_slow', 'timeout_abort', 'timeout_504'],
+  },
+];
+
+function createCollectionId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
+function buildPostmanItem(preset) {
+  const [basePath, existingQuery = ''] = preset.url.split('?');
+  const activeParams = new URLSearchParams(existingQuery);
+  if (preset.defaultDelayMs > 0) {
+    activeParams.set('delayMs', String(preset.defaultDelayMs));
+  }
+
+  const queryEntries = [];
+  activeParams.forEach((value, key) => {
+    queryEntries.push({ key, value });
+  });
+
+  if (preset.supportsDefect) {
+    queryEntries.push({
+      key: 'simulateDefect',
+      value: '1',
+      disabled: true,
+      description: 'Enable to simulate an intentional backend regression',
+    });
+  }
+  if (preset.isFlaky) {
+    queryEntries.push({
+      key: 'reset',
+      value: '1',
+      disabled: true,
+      description: 'Enable to reset the flaky retry counter back to attempt 1',
+    });
+  }
+
+  const activeQs = activeParams.toString();
+  const fullPath = activeQs ? `${basePath}?${activeQs}` : basePath;
+
+  const headers = [{ key: 'Accept', value: 'application/json', type: 'text' }];
+  if (preset.hasBody) {
+    headers.push({ key: 'Content-Type', value: 'application/json', type: 'text' });
+  }
+
+  const notes = [];
+  if (preset.supportsDefect) {
+    notes.push('Toggle the disabled simulateDefect=1 query param to test regression detection.');
+  }
+  if (preset.isFlaky) {
+    notes.push('Send 3 times in a row to observe the 503 -> 503 -> 200 retry recovery cycle.');
+  }
+  if (preset.id === 'timeout_abort') {
+    notes.push(
+      `Server delays ${preset.defaultDelayMs}ms; set Postman request timeout to ${preset.defaultTimeoutMs}ms to reproduce client abort.`
+    );
+  }
+  if (
+    ['edge_malformed_json', 'edge_wrong_ct', 'edge_empty_200', 'timeout_slow'].includes(preset.id)
+  ) {
+    notes.push('Includes assertions that intentionally fail to demonstrate defect reporting.');
+  }
+
+  const request = {
+    method: preset.method,
+    header: headers,
+    url: {
+      raw: `{{baseUrl}}${fullPath}`,
+      host: ['{{baseUrl}}'],
+      path: basePath.split('/').filter(Boolean),
+      ...(queryEntries.length > 0 ? { query: queryEntries } : {}),
+    },
+    ...(notes.length > 0 ? { description: notes.join(' ') } : {}),
+  };
+
+  if (preset.hasBody) {
+    request.body = {
+      mode: 'raw',
+      raw: preset.defaultBody,
+      options: { raw: { language: 'json' } },
+    };
+  }
+
+  const baseExec = preset.pmScript.split('\n');
+  const shouldAddContentTypeCheck =
+    preset.expectJson && !preset.pmScript.includes('Content-Type');
+  const testScriptLines = shouldAddContentTypeCheck
+    ? [
+        ...baseExec,
+        '',
+        'pm.test("Content-Type header is application/json", () => {',
+        '  pm.expect(pm.response.headers.get("Content-Type") || "").to.include("application/json");',
+        '});',
+      ]
+    : baseExec;
+
+  return {
+    name: preset.label,
+    event: [
+      {
+        listen: 'test',
+        script: {
+          type: 'text/javascript',
+          exec: testScriptLines,
+        },
+      },
+    ],
+    request,
+    response: [],
+  };
+}
+
+export function buildPostmanCollection(baseOrigin = 'http://localhost:3000') {
+  const cleanOrigin = String(baseOrigin || 'http://localhost:3000').replace(/\/+$/, '');
+  const folders = POSTMAN_COLLECTION_FOLDERS.map((folder) => ({
+    name: folder.name,
+    item: folder.keys
+      .map((key) => API_PRESETS[key])
+      .filter(Boolean)
+      .map((preset) => buildPostmanItem(preset)),
+  }));
+
+  return {
+    info: {
+      _postman_id: createCollectionId(),
+      name: 'Portfolio QA API Sandbox Collection',
+      description:
+        'Exported from Ismayil Tahmazov\'s interactive Postman-style API Validator. Covers contract checks, edge-case HTTP errors (429, 502, 503 flaky retry, 409, malformed JSON, wrong Content-Type, empty 200), and latency/timeout simulations against {{baseUrl}}/api/qa-sandbox.',
+      schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
+    },
+    variable: [
+      {
+        key: 'baseUrl',
+        value: cleanOrigin,
+        type: 'string',
+      },
+    ],
+    item: folders,
+  };
+}
+
+function downloadJsonFile(filename, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 export function initApiValidator() {
   const root = document.getElementById('qa-api-validator');
   if (!root) return;
@@ -701,6 +882,7 @@ export function initApiValidator() {
   const bodyWrap = document.getElementById('api-body-wrap');
   const bodyTextarea = document.getElementById('api-request-body');
   const sendBtn = document.getElementById('api-send-btn');
+  const exportPostmanBtn = document.getElementById('api-export-postman-btn');
   const runAllBtn = document.getElementById('api-run-all-btn');
   const resetFlakyBtn = document.getElementById('api-reset-flaky-btn');
   const copyPmBtn = document.getElementById('api-copy-pm-btn');
@@ -1158,22 +1340,22 @@ export function initApiValidator() {
   sendBtn?.addEventListener('click', () => runRequest());
   runAllBtn?.addEventListener('click', runBatchSuite);
 
+  exportPostmanBtn?.addEventListener('click', () => {
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : 'http://localhost:3000';
+    const collection = buildPostmanCollection(origin);
+    downloadJsonFile('portfolio-qa-api-suite.postman_collection.json', collection);
+    showToast('Downloaded Postman v2.1 collection');
+  });
+
   suiteExportBtn?.addEventListener('click', () => {
     if (!lastBatchReport) {
       showToast('Run the test suite first to export a report');
       return;
     }
-    const blob = new Blob([JSON.stringify(lastBatchReport, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'qa-api-suite-report.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    downloadJsonFile('qa-api-suite-report.json', lastBatchReport);
     showToast('Downloaded qa-api-suite-report.json');
   });
 
