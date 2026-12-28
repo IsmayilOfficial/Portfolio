@@ -854,6 +854,42 @@ export function buildPostmanCollection(baseOrigin = 'http://localhost:3000') {
   };
 }
 
+function shellSingleQuote(value) {
+  return `'${String(value).replace(/'/g, "'\\''")}'`;
+}
+
+export function buildCurlCommand(preset, options = {}) {
+  const origin = String(options.baseOrigin || 'http://localhost:3000').replace(/\/+$/, '');
+  const delayMs = clampNumber(options.delayMs, 0, 8000, 0);
+  const timeoutMs = clampNumber(options.timeoutMs, 200, 10000, 3000);
+  const pathWithQuery = buildTargetUrl(preset, {
+    simulateDefect: Boolean(options.simulateDefect),
+    delayMs,
+    resetFlaky: Boolean(options.resetFlaky),
+  });
+  const fullUrl = `${origin}${pathWithQuery}`;
+  const maxTimeSec = (timeoutMs / 1000).toFixed(timeoutMs % 1000 === 0 ? 0 : 1);
+
+  const lines = [
+    `curl -sS -i --max-time ${maxTimeSec} -X ${preset.method} ${shellSingleQuote(fullUrl)}`,
+    `  -H ${shellSingleQuote('Accept: application/json')}`,
+  ];
+
+  if (preset.hasBody) {
+    lines.push(`  -H ${shellSingleQuote('Content-Type: application/json')}`);
+    let payload = typeof options.body === 'string' ? options.body : preset.defaultBody;
+    try {
+      payload = JSON.stringify(JSON.parse(payload));
+    } catch {
+      // Preserve raw text so malformed JSON edge cases remain reproducible
+      payload = payload.trim();
+    }
+    lines.push(`  -d ${shellSingleQuote(payload)}`);
+  }
+
+  return lines.join(' \\\n');
+}
+
 function downloadJsonFile(filename, data) {
   const blob = new Blob([JSON.stringify(data, null, 2)], {
     type: 'application/json',
@@ -866,6 +902,23 @@ function downloadJsonFile(filename, data) {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand('copy');
+  textarea.remove();
+  return ok;
 }
 
 export function initApiValidator() {
@@ -886,6 +939,7 @@ export function initApiValidator() {
   const runAllBtn = document.getElementById('api-run-all-btn');
   const resetFlakyBtn = document.getElementById('api-reset-flaky-btn');
   const copyPmBtn = document.getElementById('api-copy-pm-btn');
+  const copyCurlBtn = document.getElementById('api-copy-curl-btn');
   const statusPill = document.getElementById('api-response-status');
   const latencyEl = document.getElementById('api-response-latency');
   const headersBarEl = document.getElementById('api-response-headers');
@@ -909,6 +963,22 @@ export function initApiValidator() {
   const getDelayMs = () => clampNumber(delayInput?.value, 0, 8000, 0);
   const getTimeoutMs = () => clampNumber(timeoutInput?.value, 200, 10000, 3000);
 
+  const getCurrentOrigin = () =>
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'http://localhost:3000';
+
+  const getCurrentCurlCommand = () => {
+    const preset = API_PRESETS[activePresetKey] || API_PRESETS.profile_ok;
+    return buildCurlCommand(preset, {
+      baseOrigin: getCurrentOrigin(),
+      simulateDefect: Boolean(defectCheckbox?.checked),
+      delayMs: getDelayMs(),
+      timeoutMs: getTimeoutMs(),
+      body: preset.hasBody && bodyTextarea ? bodyTextarea.value : preset.defaultBody,
+    });
+  };
+
   const updateUrlPreview = () => {
     const preset = API_PRESETS[activePresetKey] || API_PRESETS.profile_ok;
     const url = buildTargetUrl(preset, {
@@ -918,6 +988,7 @@ export function initApiValidator() {
     });
     if (methodBadge) methodBadge.textContent = preset.method;
     if (urlDisplay) urlDisplay.textContent = url;
+    if (copyCurlBtn) copyCurlBtn.title = getCurrentCurlCommand();
   };
 
   const syncPresetUI = () => {
@@ -1336,16 +1407,43 @@ export function initApiValidator() {
 
   delayInput?.addEventListener('change', updateUrlPreview);
   timeoutInput?.addEventListener('change', updateUrlPreview);
+  bodyTextarea?.addEventListener('input', () => {
+    if (copyCurlBtn) copyCurlBtn.title = getCurrentCurlCommand();
+  });
 
   sendBtn?.addEventListener('click', () => runRequest());
   runAllBtn?.addEventListener('click', runBatchSuite);
 
+  copyCurlBtn?.addEventListener('click', async () => {
+    const preset = API_PRESETS[activePresetKey] || API_PRESETS.profile_ok;
+    let invalidJson = false;
+    if (preset.hasBody && bodyTextarea) {
+      try {
+        JSON.parse(bodyTextarea.value);
+      } catch {
+        invalidJson = true;
+      }
+    }
+    const curlCmd = getCurrentCurlCommand();
+    try {
+      await copyTextToClipboard(curlCmd);
+      const original = copyCurlBtn.textContent;
+      copyCurlBtn.textContent = 'Copied!';
+      window.setTimeout(() => {
+        copyCurlBtn.textContent = original;
+      }, 1600);
+      showToast(
+        invalidJson
+          ? 'Copied cURL command (note: request body is not valid JSON)'
+          : 'Copied executable cURL command'
+      );
+    } catch {
+      showToast('Unable to copy cURL command');
+    }
+  });
+
   exportPostmanBtn?.addEventListener('click', () => {
-    const origin =
-      typeof window !== 'undefined' && window.location?.origin
-        ? window.location.origin
-        : 'http://localhost:3000';
-    const collection = buildPostmanCollection(origin);
+    const collection = buildPostmanCollection(getCurrentOrigin());
     downloadJsonFile('portfolio-qa-api-suite.postman_collection.json', collection);
     showToast('Downloaded Postman v2.1 collection');
   });
